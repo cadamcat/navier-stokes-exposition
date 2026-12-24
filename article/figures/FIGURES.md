@@ -1,7 +1,8 @@
 # Figure specifications
 
-These are original design specifications for five figures and their animated
-versions. The article currently contains caption callouts, not finished artwork.
+These are original design specifications for the article's figures. Figures 1–5
+also have animated versions in the film (version 1.2). `make_figures.py` draws
+the figures from these specifications.
 Do not trace or reuse figures from any other exposition. Use vector artwork for
 the final diagrams and standard plotting software for quantitative panels.
 
@@ -25,15 +26,17 @@ Place “every viscosity ν>0” above the whole grid. Under C put “uniformly 
 whole-space energy”; under D put “periodic velocity and pressure.”
 
 At the bottom write “The official formulation asks for any one alternative.”
-Highlight C and D with a thin border labeled “announced 2026 construction,”
-and add a separate note “A/B remain open in the sources reviewed.” No implication
-arrow should run from C/D to the falsity of A/B.
+Highlight C and D with a thin border labeled “claimed · September 2026, with a
+force; also, with zero force, November 2026.” Above A and B write “claimed to fail · November 2026, without a force.”
+Add the dated note “on 24 December 2026, neither claim is confirmed by
+independent experts in the records cited.” No implication arrow should run from C/D to the falsity of
+A/B. (The film keeps the version 1.2 wording, which predates the second claim.)
 
 **Animation:** reveal data quantifiers first, then force conditions, then
 conclusions. Pause on the difference between “every datum” and “choose a force.”
 
 **Sources:** Fefferman2006 pp. 1–2 and pressure erratum; Manuscript2026 Theorem
-1.1 and Corollary 10.6. **Caption:** use Figure 1's callout in the article,
+1.1 and Corollary 10.6; AB2026 abstract; MathDB2026. **Caption:** use Figure 1's callout in the article,
 expanded only if these conditions remain adjacent to the cells.
 
 ## Figure 2: Concentration with bounded energy
@@ -183,3 +186,30 @@ route to D. A/B remain visibly outside these arrows.
 
 **Sources:** Manuscript2026 §§10.1–10.5, Lemmas 10.2–10.5 and Corollary 10.6;
 Fefferman2006 including errata; article Section 8.
+
+## Figure 6: Two chains of evidence
+
+**Placement:** end of Section 12. **Purpose:** show which links of each claim are
+proved in Lean, which rest on sources that were read, and which are not public.
+**Status:** a dated record, not a proof diagram.
+
+Two columns headed “with a force” and “without a force.” Each box carries one
+status word. Left: the manuscript (claimed); OpenAI's development, rebuilt by us
+(Lean); our transfer to MathDB's statements, accepted by MathDB's verifier (Lean).
+The arrow from the manuscript to the first Lean box reads “formalized; see 10.2”:
+article Section 10.2 lists two different estimates, and the Lean proof does not
+depend on the manuscript. The column ends in “C and D, as formally stated” and “A and B stay
+undecided.”
+
+Right: the certificate and the computation that verifies it, in a dashed grey
+frame because they are not public; certificate gives profile (claimed); profile
+gives blow-up (claimed); article (29), compiled by us (Lean), worded “the
+package’s formal conclusions would settle all four of MathDB’s statements”: its
+hypotheses are the package’s formal conclusions, not blow-up itself. The column ends in
+“not A, not B; C and D” and “only if every box above holds.” A legend explains the
+dashed frame and gives the date (“not public on 24 December 2026, in the records
+cited”). The caption says that (29) is proved outright and that its conclusion
+needs every box above it.
+
+**Sources:** article Sections 10–12; Rerun2026; NSBreakdown2026; MathDBProofs2026;
+AB2026 p. 4, Theorems 1.1 and 7.1; ABLean2026 README; UnforcedChecks2026.

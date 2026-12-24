@@ -38,7 +38,10 @@ def check(root, proof_root=None):
                  'verify/source_audit.py', 'verify/source-audit.json',
                  'verify/acceptance.json', 'verify/identities-negative.log',
                  'verify/source-audit-selftest.log', 'verify/environment.json',
-                 'verify/lean-environment.log', 'verify/manuscript-versions.json']:
+                 'verify/lean-environment.log', 'verify/manuscript-versions.json',
+                 'unforced/bridge.lean', 'unforced/bridge.log', 'unforced/bridge-check.json',
+                 'unforced/package-audit.json', 'unforced/selfsimilar.json',
+                 'mathdb/verification-records.json']:
         assert name in members, f'missing_evidence_record: {name}'
     for name, item in members.items():
         data = (evidence / name).read_bytes()
@@ -108,11 +111,45 @@ def check(root, proof_root=None):
         expression = re.sub(r'(?<=\d)(?=[A-Za-z])', '*', m.group(1))
         assert sp.simplify(sp.sympify(expression) - sp.sympify(identities[key])) == 0, \
             f'scale_expression: {key}'
+    check_unforced_and_mathdb(evidence, flattened)
     return {'scope': 'editorial consistency only; no Lean execution',
             'citation_keys': len(citations), 'equations': len(tags),
             'figure_specs': len(specs), 'article_words': len(prose.split()),
             'evidence_package_files': len(members),
             'evidence_values': values, 'formal_revision': commit, 'passed': True}
+
+
+def check_unforced_and_mathdb(evidence, flattened):
+    """Values that Sections 11 and 12 take from the evidence package."""
+    package = json.loads((evidence / 'unforced/package-audit.json').read_text())
+    cone = package['solution_closure']
+    match = re.search(r'through ([\d,]+) modules with ([\d,]+) lines', flattened)
+    assert match, 'missing_package_values'
+    assert [int(s.replace(',', '')) for s in match.groups()] == [cone['modules'], cone['lines']], 'package_values'
+    assert not cone['forbidden_code_tokens'] and all(t['hypothesis'] for t in package['breakdown_theorems']), \
+        'package_audit_result'
+    assert f"revision `{package['commit']}`" in flattened, 'package_revision'
+    bridge = json.loads((evidence / 'unforced/bridge-check.json').read_text())
+    log = (evidence / 'unforced' / bridge['log']).read_text().splitlines()
+    assert bridge['exit_status'] == 0 and len(log) == 4 and all(
+        line.endswith('depends on axioms: [propext, Classical.choice, Quot.sound]') for line in log), 'bridge_log'
+    assert bridge['control']['exit_status'] != 0 and 'error' in \
+        (evidence / 'unforced' / bridge['control']['log']).read_text(), 'bridge_control'
+    scales = {c['name']: c['value'] for c in json.loads((evidence / 'unforced/selfsimilar.json').read_text())['checks']}
+    for name, tex in [('speed_exponent', r'\text{peak speed}\sim\tau^{-1/2}'),
+                      ('core_energy_exponent', r'\text{core energy}\sim\tau^{1/2}'),
+                      ('gradient_L2_norm_exponent', r'L^2(\mathbb R^3)}\sim\tau^{-1/4}')]:
+        assert tex in flattened and '{' + scales[name] + '}' in tex, f'unforced_scale: {name}'
+    records = json.loads((evidence / 'mathdb/verification-records.json').read_text())
+    targets = {t['id']: t['sha256'] for t in
+               json.loads((evidence / 'refs/mathdb-formalizations.json').read_text())}
+    for proof in records['proofs']:
+        v = proof['verification']
+        assert v['outcome'] == 'verified' and v['evidence']['axiom_audit']['ok'], f"mathdb_outcome: {proof['alternative']}"
+        assert targets[v['formalization_id']] == v['formalization_sha256'], f"mathdb_statement: {proof['alternative']}"
+        assert f"`{proof['source_commit'][:8]}…`" in flattened, f"mathdb_revision: {proof['alternative']}"
+        assert v['completed_at'][11:16] + ' UTC' in flattened, f"mathdb_time: {proof['alternative']}"
+    assert records['problem_status']['status'] in flattened, 'mathdb_status'
 
 
 def self_test(root):
@@ -123,6 +160,10 @@ def self_test(root):
         ('scale_expression: core_energy_exponent',
          lambda s: s.replace(r'\tau^{1/2-3h}', r'\tau^{1/2-2h}')),
         ('final_disclosure', lambda s: s.replace('Prepared by Yao Xu with AI assistance.', '')),
+        ('package_values', lambda s: re.sub(r'(through [\d,]+ modules with )([\d,]+)', r'\g<1>1\2', s)),
+        ('unforced_scale: gradient_L2_norm_exponent',
+         lambda s: s.replace(r'L^2(\mathbb R^3)}\sim\tau^{-1/4}', r'L^2(\mathbb R^3)}\sim\tau^{-1/2}')),
+        ('mathdb_time: C', lambda s: s.replace('11:01 UTC', '11:07 UTC')),
         ('evidence_digest: verify/identities.json', None),
         ('broken_bibliography_link: evidence/missing.md', None),
     ]

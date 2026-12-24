@@ -3,6 +3,8 @@
 Verification scope: source and statement audit, exact elementary calculations,
 inspection of public verification records retrieved 7 November 2026, and our
 Lean build, axiom check and two-kernel Comparator run on 9 November 2026.
+Sections 1–4 concern OpenAI's claim with a force. Section 5 covers our Lean proof of
+MathDB's statements, and Section 6 the claim without a force, both as of 24 December 2026.
 The selected formal version is
 `openai/NavierStokesAndEuler@f9e8bc5b38b6e212696e8a30e3e91517af887bbd`.
 
@@ -10,7 +12,7 @@ The comparison of the Lean statements with the official problem is the source
 reading below. No counterexample to the final formal
 statements was found. Two differences between intermediate paper and Lean
 arguments were confirmed. The source is a claimed resolution of **forced**
-alternatives C and D; it does not establish the **unforced** alternatives A or B.
+alternatives C and D; it does not decide the **unforced** alternatives A or B.
 
 ## 1. What the official problem requires
 
@@ -192,8 +194,8 @@ MathDB sources pin Lean **4.33.1**, Mathlib
 `0df444a360eaa60ab8c11dca51a86af692955474`, whereas the proof pins **4.34.0-rc2**
 and Mathlib `85e3a25e006c35636f0e53b0e9296caca2685bc0`. Textual statement
 correspondence is not a successful proof import into MathDB's older environment.
-`reviewed_by` is null in the retrieved records. Any adoption or version migration
-is for MathDB to document.
+Section 5 describes the port that supplies one. `reviewed_by` is null in the
+retrieved records.
 
 ## 3. Build, source audit, and execution evidence
 
@@ -391,3 +393,47 @@ leaves a \((1+|k|)^{-3}\) Fourier majorant in two dimensions. Shells contain
 \(4n\) integer points in the \(\ell^1\) norm, so this is summable. Five derivatives
 also suffice, with a different majorant. A nonmatching loss estimate is not by
 itself a false estimate or a contradiction.
+
+## 5. Our Lean proof of MathDB's statements of C and D
+
+The proofs are in
+[navier-stokes-breakdown-lean4 v1.0.1](https://github.com/cadamcat/navier-stokes-breakdown-lean4/tree/v1.0.1):
+C at `09775a129f951324aa6a3745b17b7c54cc989780`, D at
+`5348e575cd6835815ab7a66ba120235c732b61c1` (branch `periodic`). Each proves
+`Submission.solution : Problem.Target` for MathDB's statement file at
+[mathdb-lean/problems `a112aa39`](https://github.com/mathdb-lean/problems/tree/a112aa3920fb2ca51721c59b0fb85732c340fe72/problems/315852).
+
+| Question | Answer and evidence |
+|---|---|
+| Same statement as in Section 2? | Yes. The SHA-256 of each statement recorded by MathDB's verifier equals that of the source compared in our November audit; the files at `a112aa39` contain the same declarations. |
+| How does the proof reach it? | OpenAI's theorem gives the data. Each structure is converted field by field: conditions on the data from OpenAI's copy to MathDB's, a competing solution from MathDB's copy to OpenAI's. |
+| What changed in OpenAI's sources? | 116 of 608 modules, for Lean 4.33.1, Mathlib v4.33.1 and MathDB's text scanner. `ComparatorDefinitions`, `ComparatorR3Theorem` and `ComparatorTheorem` are byte-identical to OpenAI's at `f9e8bc5b…`. |
+| What did we run? | A build against MathDB's genuine files, the axiom lists (the three standard axioms) and two controls that failed as required. Comparator was not run on this repository. |
+| What did MathDB run? | Its automatic verifier: stages interface, kernel, replay, dependencies and axioms, all passed; C completed 11:01 UTC and D 11:22 UTC on 23 December 2026. [Selected fields](article/evidence/mathdb/verification-records.json). |
+
+The result settles the two formal statements. It uses OpenAI's formal development and
+adds no second proof of the mathematics. It does not review the manuscript, does not
+decide whether the formal statements express Fefferman's text (Section 2 is our
+reading of that), and says nothing about A or B.
+
+## 6. The claim without a force
+
+Source: the paper and the Lean package at
+[tristanbuckmaster/navier-stokes `ad53419d`](https://github.com/tristanbuckmaster/navier-stokes/tree/ad53419de079eb8f95f60313473374624a348546),
+the head of that repository on 24 December 2026.
+
+| Item | Finding |
+|---|---|
+| Claim | Smooth data without force whose solutions blow up in finite time, on \(\mathbb R^3\) and \(\mathbb T^3\). It would refute A and B, and give C and D with \(f=0\). |
+| Structure | Profile gives blow-up (Theorem 1.1); certificate gives profile (Theorem 7.1); a certificate exists (p. 4). |
+| Available | The 79-page paper; 2,271 Lean files; the hash of the certificate. |
+| Not available | The certificate; the program and output of the computation that verifies it. |
+| Our source audit | 2,257 modules and 601,314 lines in the import closure of `Solution.lean`; no `sorry`, `axiom` or `native_decide` in code; the statement file's definitions equal the library's; every breakdown theorem of `Solution.lean` has a profile, a certificate or certificate data as hypothesis. Not a build. |
+| Our Lean proof | `BreakdownOnSpace` implies MathDB's C and the negation of its A; `BreakdownOnTorus` implies D and the negation of B. Compiled on our own computer with Lean 4.34.1 and Mathlib `d13f23b7`, as one file importing only Mathlib, against script-made copies of the authors' `Challenge.lean` definitions at `ad53419d` and of MathDB's four statement files at `a112aa39`; standard axioms; one failing control. Not repeated on Lean 4.33.1 with Mathlib `0df444a3`, and not checked against the authors' compiled package. |
+| Our calculations | Scale exponents, the change of variables on a polynomial instance, two radial integrals, and the bounds on p. 70 from the paper's printed constants. |
+
+We did not referee the paper's estimates, did not compile the authors' package, and
+could not check the certificate. The scripts, outputs and controls are described in
+[article/evidence/README.md](article/evidence/README.md#the-unforced-claim);
+`./build.sh verify-unforced` repeats the calculations, the audit and the assembly of
+the Lean file.

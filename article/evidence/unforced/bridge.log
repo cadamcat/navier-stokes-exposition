@@ -1,0 +1,4 @@
+'UnforcedBridge.space_gives_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnforcedBridge.space_refutes_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnforcedBridge.torus_gives_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnforcedBridge.torus_refutes_B' depends on axioms: [propext, Classical.choice, Quot.sound]

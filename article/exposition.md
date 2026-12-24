@@ -1,8 +1,8 @@
 ---
 title: "A smooth force and a singular fluid"
-subtitle: "The Navier–Stokes breakdown claim, the classical problem, and the scope of its formal proof"
+subtitle: "Two Navier–Stokes breakdown claims and what has been formally proved"
 author: "Yao Xu"
-date: "Version 1.2.0 · 9 November 2026"
+date: "Version 1.3, 24 December 2026"
 bibliography: refs.bib
 fontsize: 11pt
 geometry: margin=23mm
@@ -12,29 +12,31 @@ geometry: margin=23mm
 
 Picture water filling all of space. At every point and instant it has a velocity. In a smooth flow, that velocity changes smoothly across space and time. The three-dimensional Navier–Stokes equations describe its evolution under transport, pressure, viscosity and an external force. The regularity question asks whether smooth initial motion can lose this smoothness in a finite time.
 
-On 8 September 2026, OpenAI announced a construction that, it claims, answers this question for flows driven by a force. It attributes the written proof and Lean formalization to an internal AI system. A smooth external force sets a fluid in motion from rest. In the announced flow, the speed becomes unbounded in finite time while the total kinetic energy stays bounded, for every positive viscosity, in the whole space and on the three-dimensional torus. The manuscript presents this as a proof of alternatives C and D of Charles Fefferman's official formulation of the Millennium problem, which admits a force that stays smooth and decaying for all time, including through the singular time [@Announcement2026; @Manuscript2026, Theorem 1.1 and Corollary 10.6].
+Two claims made in 2026 say that it can. On 8 September, OpenAI announced a construction for flows driven by a force; it attributes the written proof and the Lean formalization to an internal AI system. A smooth external force sets a fluid in motion from rest. The speed becomes unbounded in finite time while the total kinetic energy stays bounded, for every positive viscosity, in the whole space and on the three-dimensional torus. The manuscript presents this as a proof of alternatives C and D of Charles Fefferman's official formulation of the Millennium problem, which admits a force that stays smooth and decaying for all time, including through the singular time [@Announcement2026; @Manuscript2026, Theorem 1.1 and Corollary 10.6]. On 20 November, Levent Alpöge and Tristan Buckmaster posted a preprint that claims blow-up with no force at all, from smooth initial velocities in both settings. That would disprove alternatives A and B, the two regularity statements, and give C and D again with zero force [@AB2026, abstract and pp. 1–3].
 
-The announcement comes with a public Lean development. At the revision studied here, its final propositions state the two forced breakdown alternatives without any unproved hypothesis about the construction. On 9 November 2026 we rebuilt the pinned development from source, printed both axiom lists with only the three standard foundational axioms, and ran Comparator: nanoda and Lean's default kernel accepted the solution against the challenge statements; Mathlib's compiled files came from its binary cache, and Comparator ran after the full project build, as the repository configures it [@Rerun2026].
+The evidence for the two claims differs in kind. OpenAI's Lean development proves its final statements of C and D without any unproved hypothesis about the construction. On 9 November 2026 we rebuilt it from source at the pinned revision; both axiom lists contain only the three standard foundational axioms, and two kernels accepted the solution [@Rerun2026]. On 23 December 2026 our own Lean proofs of MathDB's formal statements of C and D, which carry OpenAI's theorems over to those statements, passed MathDB's automatic verifier [@NSBreakdown2026; @MathDBProofs2026]. The unforced claim rests on a numerical certificate: a finite body of data that has to satisfy explicit inequalities. The preprint and its Lean package argue that such a certificate implies blow-up. On 24 December 2026 neither the certificate nor the computation that verifies it was public in the records cited here: neither is in the preprint or in the authors' repository, whose head that day was still the revision `ad53419d`, and MathDB's status of that day calls them unavailable [@AB2026, p. 4; @ABLean2026, README; @MathDB2026].
 
-Three points set the scope. The manuscript is announced, and no completed independent referee report is publicly known; Clay's page still labels the problem Active and MathDB's progress text labels it Open [@ClayStatus2026; @MathDB2026]. The construction uses a force, so the unforced alternatives A and B remain open; a positive answer to A or B could coexist with forced breakdown. This article reads the Lean statements against the official problem and adds execution evidence at the same revision; Section 10.1 gives the run's scope.
+Three points set the scope. Neither claim has a completed independent referee report in the records cited here: Clay's page labels the problem Active, and MathDB lists both claims as unverified [@ClayStatus2026; @MathDB2026]. A Lean proof settles the formal statement it proves; that the formal statements of C and D say what Fefferman asks is a matter of reading definitions, which Section 9 does clause by clause. And nothing formally proved so far decides A or B. A breakdown with a force is compatible with a positive answer to either, and the unforced claim still lacks its numerical premise in public.
 
 Each claim carries one of five labels:
 
 - **proved**: established in accepted published work, or by a complete elementary argument given here;
 - **claimed**: asserted in the cited source, with no completed independent referee report publicly known;
-- **computed**: checked by the exact computations in the accompanying [evidence package, version 1.1.0](evidence/README.md);
-- **Lean**: a named formal proposition, with build and kernel evidence at the pinned revision;
+- **computed**: checked by the exact computations in the accompanying [evidence package, version 1.2.0](evidence/README.md);
+- **Lean**: a named formal proposition that we compiled, with the revision and the kernel evidence stated;
 - **heuristic**: an explanatory picture that proves nothing.
 
-The claim ledger also identifies definitions, historical dates and observations about sources.
+A formal theorem whose source we read but did not compile stays **claimed**. The claim ledger also identifies definitions, historical dates and observations about sources.
 
-**Contribution.** The mathematical results belong to the authors cited. This article explains them for readers with multivariable calculus, compares the formal and official statements clause by clause, checks elementary calculations, reruns the pinned Lean development, and gives a dated account of the evidence, including an October critique that documents two places where the formal proof uses a different estimate from the manuscript. It explains the profile existence proof, the every-order analytic estimates and the whole-space uniqueness argument without reproving them.
+**Contribution.** The mathematical results belong to the authors cited. This article explains them for readers with multivariable calculus, compares the formal and official statements clause by clause, checks elementary calculations and reruns OpenAI's pinned Lean development. It presents our Lean proof of MathDB's statements of C and D from OpenAI's theorems (Section 11), and a second Lean proof, checked with Lean 4.34.1 against copies of both sets of definitions and not in MathDB's environment, that the unforced claim's formal conclusions would settle all four of MathDB's statements (Section 12.2). It gives a dated account of what is and is not available to check, including an October critique that documents two places where OpenAI's formal proof uses a different estimate from the manuscript. The analytic cores of both papers are explained, not reproved.
 
 # The mechanism and a reading route {-}
 
-**Claimed:** start by designing the flow, then define the force as what is left over in the equation: its residual. The force must stay smooth through the time when the velocity blows up. A collapsing vortex core supplies the concentration, and oscillatory pulses supply the missing momentum stress. Ordered corrections remove the residual's singular behavior at every derivative order. Comparison then excludes every global smooth solution with uniformly bounded energy on the whole space for the same data and force; rescaling and periodization give the corresponding exclusion in the smooth periodic class on the torus. The construction and comparison are **claimed**; the final compactness implication is **proved**, conditional on them, and the C/D endpoints are **Lean** [@Manuscript2026, §§2–3, 10; @Lean2026; @Rerun2026].
+**Claimed, with a force:** start by designing the flow, then define the force as what is left over in the equation: its residual. The force must stay smooth through the time when the velocity blows up. A collapsing vortex core supplies the concentration, and oscillatory pulses supply the missing momentum stress. Ordered corrections remove the residual's singular behavior at every derivative order. Comparison then excludes every global smooth solution with uniformly bounded energy on the whole space for the same data and force; rescaling and periodization give the corresponding exclusion in the smooth periodic class on the torus. The construction and comparison are **claimed**; the final compactness implication is **proved**, conditional on them, and the C/D endpoints are **Lean** [@Manuscript2026, §§2–3, 10; @Lean2026; @Rerun2026].
 
-For the main idea in about ten minutes, read Section 2 and Figure 1 for the statement, Section 5 for the residual, Section 6.2 and Figure 3 for stress, Section 7.2 and Figure 4 for every-order correction, and Sections 8.2–8.3 and Figure 5 for comparison and the torus. Sections 1, 3–4 and 6.1, including Figure 2, are optional background on the equations, earlier results, scales and coordinates. For the audit, read Sections 9–10 alongside the [claim ledger](CLAIMS.md), [source locators](SOURCES.md) and [execution evidence](evidence/README.md#lean-rerun). A notation key follows Section 11.
+**Claimed, without a force:** there is no force to absorb a residual, so the flow must solve the equations exactly. The preprint looks for a flow that repeats itself on smaller and smaller scales as the singular time approaches. A computer finds a field that nearly does so. A certificate, if its inequalities hold, gives an exact repeating flow close to it, whose energy need not be finite. A stability argument then produces a finite-energy solution, with smooth and compactly supported initial velocity, that approaches the repeating flow and becomes singular with it [@AB2026, §1.3].
+
+For the forced claim in about ten minutes, read Section 2 and Figure 1 for the statement, Section 5 for the residual, Section 6.2 and Figure 3 for stress, Section 7.2 and Figure 4 for every-order correction, and Sections 8.2–8.3 and Figure 5 for comparison and the torus. For the unforced claim, read Sections 12–13 and Figure 6. Sections 1, 3–4 and 6.1, including Figure 2, are optional background on the equations, earlier results, scales and coordinates. For the audit, read Sections 9–11 and 12.6 alongside the [claim ledger](CLAIMS.md), [source locators](SOURCES.md) and [execution evidence](evidence/README.md#lean-rerun). Section 14 gives the status on 24 December 2026. A notation key follows it.
 
 # 1. What the equations say
 
@@ -84,13 +86,15 @@ This integral measures total motion. A very large velocity confined to a suffici
 Fefferman's problem pairs two domains with two kinds of conclusion. The torus \(\mathbb T^3=\mathbb R^3/\mathbb Z^3\) is a unit cube with opposite faces identified: the fields are period one in each spatial direction. It has no solid wall. A periodic lift repeats throughout \(\mathbb R^3\) [@Fefferman2006, alternatives A–D].
 
 | Alternative | Domain | Data and force | Requested conclusion |
-|---|---|---|---|
+|-----|---|------------|------------|
 | A | \(\mathbb R^3\) | Every smooth, divergence-free, rapidly decaying \(u_0\); \(f=0\) | A global smooth solution with uniformly bounded energy |
 | B | \(\mathbb T^3\) | Every smooth, divergence-free periodic \(u_0\); \(f=0\) | A global smooth periodic solution |
 | C | \(\mathbb R^3\) | Some admissible smooth \(u_0,f\) | No global smooth solution with uniformly bounded energy |
 | D | \(\mathbb T^3\) | Some admissible smooth periodic \(u_0,f\) | No global smooth periodic solution |
 
 Each alternative is posed for every positive viscosity. A and B ask for global smooth existence for all admissible initial velocities, with no force. In C and D the solver chooses the initial velocity and force to exclude a global smooth solution with bounded energy on the whole space in C, or a global smooth periodic solution in D. The official formulation explicitly accepts a proof of any one alternative; C and D are part of the stated problem.
+
+The two rows are linked in one direction. Zero is an admissible force in C and D. If A fails at some viscosity, then some admissible datum has no global smooth solution of bounded energy with zero force, which is what C asks for at that viscosity. The substitution \(u(x,t)\mapsto c\,u(x,ct)\), \(p(x,t)\mapsto c^2p(x,ct)\) multiplies the viscosity by \(c>0\) and carries the failure to every other viscosity. A disproof of A therefore proves C, and in the same way a disproof of B proves D (**proved**). A breakdown that uses a nonzero force says nothing about A or B.
 
 “Admissible” has substantial content. In C, for every spatial multi-index \(\alpha\), time derivative order \(m\), and decay order \(K\), one requires constants such that
 \[
@@ -112,7 +116,7 @@ In C the excluded solution has smooth velocity and pressure and one finite energ
 
 An explicit singular branch alone does not establish nonexistence. Suppose one constructs \(u,p\) on \(0\leq t<1\) with \(\sup_x|u(x,t)|\) unbounded as \(t\uparrow1\). One must also exclude every global smooth pair with bounded energy on the whole space, or in the periodic class on the torus, with the same force and initial data. Comparison or uniqueness must connect any such pair to the branch that blows up. Section 8 returns to this step.
 
-![**Figure 1 — The four alternatives.** Columns: whole space and unit torus; rows: global smooth existence and admissible breakdown. A and B range over every admissible initial velocity with zero force; C and D choose an initial velocity and a smooth force together. Each alternative is posed for every viscosity \(\nu>0\), and the official formulation accepts any one of them; no implication between the rows is drawn. The announced 2026 construction addresses C and D (**claimed**); A and B remain open in the sources reviewed.](figures/fig1-alternatives.svg){width=100%}
+![**Figure 1 — The four alternatives.** Columns: whole space and unit torus; rows: global smooth existence and admissible breakdown. A and B range over every admissible initial velocity with zero force; C and D choose an initial velocity and a smooth force together. Each alternative is posed for every viscosity \(\nu>0\), and the official formulation accepts any one of them. The construction with a force addresses C and D (**claimed**, September 2026). The construction without a force would make A and B false, and so give C and D with zero force (**claimed**, November 2026).](figures/fig1-alternatives.svg){width=100%}
 
 # 3. What was already known
 
@@ -382,7 +386,7 @@ Compact support is stronger than Clay's decay requirement. Each derivative is bo
 
 The distinction between smooth and analytic matters here. Constantin, Ignatova and Vicol consider suitable weak solutions smooth on compact subsets before the candidate singular time. Their theorem assumes the specified anisotropic Type II bounds on the angular mean and its radial/axial derivatives through total order two, exact axisymmetry on a nonempty core at each time, and a force uniformly bounded in spatial \(C^2\) up to that time.
 
-Under these assumptions, if the force is real analytic in the space variables, locally uniformly on compact pre-singular cylinders, then the candidate singular point is regular (**claimed**, preprint theorem). The uniform \(C^2\) bound is independent: the analyticity radius may deteriorate towards that time. They also rule out force identically zero near the point within this class. These restrictions on the mechanism neither give regularity for every analytically forced flow nor contradict Clay's smooth-force allowance [@CIV2026, Theorem 1.1, (1.5)–(1.8), and Remark 1.2(a)–(b), pp. 3–4]. Flatness at a point, as in (4), differs from vanishing on a neighborhood.
+Under these assumptions, if the force is real analytic in the space variables, locally uniformly on compact pre-singular cylinders, then the candidate singular point is regular (**claimed**, preprint theorem). The uniform \(C^2\) bound is independent: the analyticity radius may deteriorate towards that time. They also rule out force identically zero near the point within this class. These restrictions on the mechanism neither give regularity for every analytically forced flow nor contradict Clay's smooth-force allowance [@CIV2026, Theorem 1.1, (1.5)–(1.8), and Remark 1.2(a)–(b), pp. 3–4]. Nor do they reach the unforced claim of Section 12, whose computed profile is not axisymmetric. Flatness at a point, as in (4), differs from vanishing on a neighborhood.
 
 ## 8.2 Energy and comparison
 
@@ -468,17 +472,19 @@ Finally, the formal time domain is closed, so the PDE uses within derivatives at
 
 On this reading, the source comparison finds no missing official clause. It does not supply a machine-checked equivalence between independently defined statements. In particular, the stronger construction properties in Theorem 1.1 are not imposed on the competing solutions in (25).
 
-## 9.3 MathDB's four targets and version boundary
+## 9.3 MathDB's four formal statements
 
-MathDB's four frozen formalizations are targets for C, D, A and B respectively, not four completed solutions. This article compared their public `Problem.Target` abbreviations with the immutable repository sources. The relevant eleven definition and structure bodies match the comparator definitions after removing comments and whitespace. The C/D propositions have the same quantifier and predicate structure; the A/B propositions set the force to zero [@MathDBTargets2026; @FormalConjectures2026].
+MathDB's record of this problem lists four formal statements, for C, D, A and B. They are propositions to be proved, not proofs. Their eleven definition and structure bodies match the comparator definitions after removing comments and whitespace. The C and D statements have the same quantifiers and predicates as (25); the A and B statements set the force to zero and ask for existence [@MathDBTargets2026; @FormalConjectures2026]. There is no formal statement for the failure of A or B. The problem's folder in MathDB's repository holds two further tasks: copies of A and B with the same definitions and the same statement, and two added auxiliary lemmas [@MathDBTargets2026, problems/315852/problem.toml]. This article counts the four listed statements; the implication (29) of Section 12.2 was checked against those four only.
 
-Matching text does not establish a proof import. The MathDB targets pin Lean 4.33.1 and their own Mathlib revision; the inspected proof pins Lean 4.34.0-rc2 and a different Mathlib revision. A port or institutional adoption would require a separate record.
+MathDB's repository marks every statement as not reviewed by a person, and says that a proof settles the Lean statement, while “whether that settles the problem is a separate question” [@MathDBTargets2026, README]. For C and D, Sections 9.1–9.2 are our answer to that question.
+
+Matching text does not yet make a proof of one statement a proof of the other. MathDB fixes Lean 4.33.1 and its own Mathlib revision, while OpenAI's development uses Lean 4.34.0-rc2 and a different one. Section 11 describes the proof that closes this gap.
 
 # 10. What was checked, and what remains under review
 
 ## 10.1 Execution evidence has a version
 
-The public records below were inspected as of 7 November 2026; our rerun took place on 9 November 2026. A successful run is evidence about the source revision and environment it actually used.
+This section concerns the forced claim. The public records below were inspected as of 7 November 2026 unless a later date is given; our rerun took place on 9 November 2026. A successful run is evidence about the source revision and environment it actually used.
 
 | Evidence | What it supports | Limit |
 |---|---|---|
@@ -487,7 +493,8 @@ The public records below were inspected as of 7 November 2026; our rerun took pl
 | Our Lean rerun | The pinned development builds; both endpoint axiom lists contain only the three standard axioms; Comparator compares challenge and solution statements and both kernels accept | Execution evidence with the cache, toolchain and Comparator trust boundary described below |
 | Upstream formalization metadata | The authors list the two endpoints and three standard axioms | The record calls its assessment self-assessed |
 | Earlier independent checks | Public build/audit reports exist for the earlier `8937a8f…` revision | They do not establish execution of the later source tree |
-| Institutional status pages | Clay says Active; MathDB's progress text says Open | Neither label is a kernel transcript or a mathematical referee report |
+| Our Lean proofs of MathDB's C and D | On 23 December 2026 MathDB's verifier accepted both, at the revisions of Section 11 | The same mathematics as OpenAI's development, on another toolchain and for MathDB's statements |
+| Institutional status pages | On 24 December 2026 Clay says Active and MathDB says “CLAIMED SOLVED - unverified” | Neither label is a kernel transcript or a mathematical referee report |
 
 Our rerun used a rented cloud Linux VM with 8 vCPUs and 50 GB RAM and the pinned Lean 4.34.0-rc2 toolchain. `lake build` exited 0 after 11,424 jobs and 103 minutes 23.528 seconds wall time. Our axiom check imported `NavierStokes.ComparatorSolution`; Comparator ran with `ComparatorChallenges/NavierStokes.json`. Both commands exited 0, and Comparator reported acceptance by nanoda and Lean's default kernel [@Rerun2026].
 
@@ -532,35 +539,223 @@ The source contains the extra localized gradient norm and different exponents, a
 
 These differences show that the formal development does not check every intermediate manuscript estimate as printed. They neither give a counterexample to C or D nor exhibit a forbidden endpoint axiom. A formal proof can use a different sufficient estimate without certifying a stronger printed lemma. This article does not adjudicate the critique's broader computability claims or independently reprove either pressure estimate.
 
-## 10.3 Mathematical engagement and institutional status
+## 10.3 Mathematical engagement and manuscript versions
 
 Constantin, Ignatova and Vicol's September preprint gives the structural analytic-force restriction explained in Section 8. Zhen Lei and Xiao Ren's September account develops the profile construction and an explanatory core model, leaving pulse cancellation outside Part I. Their Part II, posted on **4 November**, explains residual correction through oscillatory pulses; it falls outside the pre-November reception record. These works provide substantive mathematical engagement but no completed independent referee verdict on the whole manuscript [@CIV2026; @LeiRenI2026; @LeiRenII2026].
 
-The mutable manuscript URL has yielded two recovered editions, of 165 and 166 pages. The later edition expands the historical attribution. It credits Córdoba and Martínez-Zoroa (forced three-dimensional Euler and porous-medium singularities) and Córdoba, Martínez-Zoroa and Zheng (forced hypodissipative Navier–Stokes) with amplification across scales under a controlled force. Its introduction also cites Albritton, Brué and Colombo for nonuniqueness of forced Leray–Hopf solutions [@Manuscript2026, §1.1, pp. 2–3]. This article cites the 166-page edition throughout. The recovered archive does not establish that every intermediate version was captured. The fixed Lean revision is a separate version identifier [@Manuscript2026; @Calculations2026].
+The mutable manuscript URL has yielded two recovered editions, of 165 and 166 pages. The later edition expands the historical attribution. It credits Córdoba and Martínez-Zoroa (forced three-dimensional Euler and porous-medium singularities) and Córdoba, Martínez-Zoroa and Zheng (forced hypodissipative Navier–Stokes) with amplification across scales under a controlled force. Its introduction also cites Albritton, Brué and Colombo for nonuniqueness of forced Leray–Hopf solutions [@Manuscript2026, §1.1, pp. 2–3]. This article cites the 166-page edition throughout. The recovered archive does not establish that every intermediate version was captured. The fixed Lean revision is a separate version identifier [@Manuscript2026; @Calculations2026]. On 24 December 2026 the publisher's file was still the 166-page edition, and the pinned Lean revision was still the latest in the public repository.
 
-The public records describe different assessments. OpenAI announces a resolution of C and D, and its formal record lists both endpoints with the standard axioms. MathDB's retrieved progress text still reports no independently verified advance that resolves the problem, and its formal verification fields were null. Clay still labels the problem Active. These attributed records do not establish universal acceptance [@Announcement2026; @Lean2026; @MathDB2026; @ClayStatus2026].
+# 11. Our Lean proof of MathDB's statements of C and D
 
-# 11. The questions that remain
+## 11.1 The statement
 
-The announced construction claims that a carefully selected smooth force can drive a fluid from rest into a finite-time velocity singularity. Its proposed mechanism couples a concentrating viscous core to oscillatory momentum transfer in an annulus, then removes residual singularities to every derivative order. The force, geometry, estimates and solution class are all part of this specific claim.
+MathDB's statement of C reads in Lean:
 
-On the clause-by-clause reading of Section 9, the named formal endpoints express the forced alternatives, with the pressure erratum, for solutions with bounded energy on the whole space and smooth periodic solutions on the unit torus. Our rerun builds the pinned development, prints only the standard foundational axioms for both endpoints, and records acceptance by both Comparator kernels. Some intermediate manuscript arguments differ from the formal proofs (Section 10.2).
+```lean
+∀ (nu : ℝ) (hnu : nu > 0),
+  ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³),
+    InitialVelocityConditionDecay u₀ ∧ ForceConditionDecay f ∧
+    ¬ (∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p)
+```
 
-The endpoints do not set the chosen force to zero, so global smoothness for all admissible unforced data, A and B, remains open. They also leave questions about how typical singularity formation is, what happens when the force or data change, and the behavior and uniqueness of weak continuations for this construction. An existential statement alone answers none of these.
+This is (25). For every positive viscosity there are an initial velocity and a force that satisfy (6), for which no smooth velocity and pressure with bounded energy solve the equations at all nonnegative times. The statement of D replaces the three predicates with their periodic versions. The clauses are those of the table in Section 9.2 [@MathDBTargets2026].
 
-Fefferman gives the official conditions in six pages. Sections 2–3 of the manuscript provide its mechanism and roadmap; Sections 4–9 carry the profile and correction estimates; Section 10 supplies the force extension and nonexistence conclusion. Reading the comparator predicates and the execution record alongside that account clarifies the announced advance while leaving the outcome of mathematical review open.
+## 11.2 The bridge
+
+MathDB's definitions and OpenAI's are two copies of one text, taken from the Formal Conjectures library. Lean still treats them as different: `Problem.ForceConditionDecay` and `NavierStokes.Comparator.ForceConditionDecay` are two constants, and a proof about one is not a proof about the other. The bridge converts between them, field by field, in the direction in which each is needed.
+
+Fix a viscosity. OpenAI's theorem supplies \(u_0\) and \(f\) with the required smoothness and decay in OpenAI's copy, and these conditions are converted to MathDB's copy. Now suppose that MathDB's class contains a solution with these data. Converted the other way, it is a solution in OpenAI's class, and OpenAI's theorem says that there is none. Lean accepts every converted field because the two copies unfold to the same expression, so the bridge neither adds nor weakens an analytic condition. The result is a theorem `Submission.solution : Problem.Target` for C, and one for D (**Lean**) [@NSBreakdown2026, Submission.lean].
+
+## 11.3 The port
+
+MathDB checks proofs with Lean 4.33.1 and Mathlib v4.33.1, both older than the versions OpenAI used. The two final theorems depend on 608 modules of OpenAI's development. We moved these to the older versions, changing 116 of them. Almost all changes undo the renaming of core lemmas in Lean 4.34. Seven supply a side goal \(n\leq\infty\) that the older simplifier leaves open. The rest are names and line breaks: MathDB's source scanner rejected our first version because a line began with the identifier `constant`, which it reads as a declaration of an unproved constant. The definitions and the files that state the two final theorems are unchanged, and the repository lists every change in one patch [@NSBreakdown2026, README, BACKPORT.patch and docs/verification.md].
+
+## 11.4 What was checked
+
+Before submitting, we built both proofs against MathDB's own statement files, whose SHA-256 digests begin `98653b0c7ef5ef47` for C and `539ada7d7b4cb22d` for D [@MathDBTargets2026]. Each depends only on the three axioms of (26). Two controls failed as they should: MathDB's unproved template reports `sorryAx`, and a changed decay weight in MathDB's force condition breaks exactly the lemma that converts that condition [@NSBreakdown2026, docs/verification.md].
+
+MathDB then ran its automatic verifier. Its public records show:
+
+| | C, whole space | D, torus |
+|--------|---------|--------|
+| Registered statement, first 16 digits of its SHA-256 | `9f46f3270a232d37` | `0e6def75b848c442` |
+| Proof repository, revision | `09775a12…` (v1.0.1) | `5348e575…` (branch `periodic`) |
+| Verification completed, 23 December 2026 | 11:01 UTC | 11:22 UTC |
+| Stages passed | interface, kernel, replay, dependencies, axioms | the same |
+| Reason recorded | “kernel checked the frozen target; axiom audit passed” | the same |
+
+The registered statements are the texts compared in Section 9.3; the statement files contain the same declarations in MathDB's module form. The records name the toolchain given above, a kernel replay described as “MathdbReplay: all runtime modules”, and a library audit by the method “leanchecker --fresh” on the module `MathdbLibraryAudit` [@MathDBProofs2026]. Their module cache reads 0 reused and 595 kept for C, and 588 reused and 607 kept for D. That the 588 reused modules came from the check of C is our inference; the records do not say where they came from.
+
+## 11.5 What this establishes, and what it does not
+
+MathDB's formal statements of C and D are theorems of Lean, from the three standard axioms (**Lean**). We checked OpenAI's theorems on its own toolchain in the rerun of Section 10.1. The transfer to MathDB's statements was checked on MathDB's toolchain, by us and by MathDB.
+
+It is not a second proof of the mathematics. All of the analysis is OpenAI's formal development; ours is the port and the bridge. The verifier compares a Lean proof with a Lean statement. It does not read the 166-page manuscript, some of whose estimates differ from those of the formal proof (Section 10.2). It does not judge whether the formal statements express Fefferman's C and D; for that the reader has Section 9.2. And it says nothing about A or B.
+
+# 12. A second claim: blow-up without a force
+
+## 12.1 The claim and its three links
+
+The preprint *Finite-time blow-up for the Navier–Stokes equations* by Levent Alpöge and Tristan Buckmaster, 79 pages dated 20 November 2026, concerns equation (1) with \(f=0\). On \(\mathbb R^3\) it claims a smooth, divergence-free, compactly supported initial velocity whose solution has bounded energy and becomes singular in finite time. On \(\mathbb T^3\) it claims the same from a smooth, divergence-free periodic velocity (**claimed**) [@AB2026, abstract and Theorem 1.1, pp. 1–3]. The authors say that they used AI models throughout, and that a first draft of the paper was made from an initial Lean proof [@AB2026, §1.6, p. 10]. The argument has three links.
+
+1. **From a profile to blow-up** (Theorem 1.1, p. 3). If the unforced equations have one solution of a special repeating form, then there are smooth data as above whose solutions blow up.
+2. **From a certificate to a profile** (Theorem 7.1, p. 35, with Proposition B.14, pp. 49, 69–70). Theorem 7.1 turns a certificate into such a repeating solution; a certificate includes estimates that must hold for every perturbation (p. 3). Proposition B.14 derives these from a list of explicit conditions on finitely many functions and numbers.
+3. **The certificate** (p. 4). The authors state that they have found data that satisfy the conditions, and have verified this by a rigorous computation.
+
+The first two links are theorems with written proofs, except that two propositions used in the second, B.1 and B.4, are proved only in the Lean package (p. 49; Section 12.6). The third is a statement about one specific set of data. All three are **claimed**; Section 12.6 says which of them can be examined now.
+
+## 12.2 The claim against the four alternatives
+
+By Section 2, blow-up without a force would disprove A and B, and hence prove C and D. The abstract says the same. One step lies in between. The theorem produces a solution that becomes singular, whereas the alternatives speak of every global competitor with the same data. The paper does not write this step out. The notes on its Lean package name the uniqueness results that supply it and say that the formal proof contains it [@ABLean2026, lean/README.md; @Tao2013].
+
+The package states its conclusions in the form that is needed. `BreakdownOnSpace` says that for every viscosity there is a smooth, compactly supported, divergence-free \(u_0\) for which the unforced equations have no global smooth solution with bounded energy. `BreakdownOnTorus` says that for every viscosity there is a smooth, divergence-free, periodic \(u_0\) for which they have no global smooth solution with periodic velocity, whatever the pressure [@ABLean2026, lean/Challenge.lean, lines 26–45]. We proved in Lean that
+\[
+\begin{aligned}
+\texttt{BreakdownOnSpace}&\Longrightarrow \mathrm C\ \land\ \neg\mathrm A,\\
+\texttt{BreakdownOnTorus}&\Longrightarrow \mathrm D\ \land\ \neg\mathrm B,
+\end{aligned}
+\tag{29}
+\]
+where A, B, C and D stand for MathDB's four formal statements (**Lean**) [@UnforcedChecks2026]. The four theorems are `space_gives_C`, `space_refutes_A`, `torus_gives_D` and `torus_refutes_B`; each depends only on the three axioms of (26). The definitions on both sides were copied from their sources. They write the divergence, the Laplacian, the pressure gradient, decay and energy in different ways, and only MathDB's requires the equation at \(t=0\); the proof reconciles each difference. A control that also requires the authors' equation at \(t=0\) fails, as it should.
+
+Where and against what (29) was checked matters. We compiled it on our own computer with Lean 4.34.1 and Mathlib revision `d13f23b7`, as one file that imports only Mathlib. In that file a script places copies of the authors' definitions, taken from `lean/Challenge.lean` at revision `ad53419d`, and copies of MathDB's definitions and four statements, taken from MathDB's statement files at revision `a112aa39` after checking each file's recorded hash. So (29) was not checked in MathDB's environment, Lean 4.33.1 with Mathlib `0df444a3`, and not against the declarations of the authors' compiled package, which we did not build [@UnforcedChecks2026, bridge-check.json and make_bridge.py].
+
+The implications (29) prove no breakdown. They say what is at stake: if the package's conclusions were proved without a hypothesis, all four of MathDB's statements would be settled, C and D as true with zero force, A and B as false.
+
+## 12.3 A flow that repeats on smaller scales
+
+Let \(T\) be the time of blow-up and \(\tau=T-t\). The scaling (10) suggests looking for a flow that has the same shape at every scale. In 1934 Leray proposed \(u=\tau^{-1/2}W(x/\sqrt\tau)\) with one fixed field \(W\) [@Leray1934]. Under natural integrability conditions the only such flow is zero (**proved**) [@NRS1996; @Tsai1998]. The next candidate lets the shape change but return to itself after a fixed change of scale, possibly rotated:
+\[
+u^*(x,t)=\frac1{\sqrt\tau}\,W\!\left(\log\frac T\tau,\frac x{\sqrt\tau}\right),
+\qquad
+W(s+S,y)=J\,W(s,J^{-1}y).
+\tag{30}
+\]
+Here \(s=\log(T/\tau)\) is a clock that runs to infinity as \(t\uparrow T\), \(S>0\) is the period, and \(J\) is a linear isometry: a rotation, possibly composed with a reflection [@AB2026, Theorem 1.1, p. 3]. Such flows are called *discretely self-similar*. Each period multiplies the remaining time by \(e^{-S}\) and lengths by \(e^{-S/2}\). With \(\nu=1\), (30) solves the unforced equations exactly when
+\[
+\partial_sW+\tfrac12W+\tfrac12(y\cdot\nabla)W-\Delta W+(W\cdot\nabla)W+\nabla Q=0,
+\qquad \nabla\cdot W=0,
+\tag{31}
+\]
+for some \(Q\), by the chain rule (**proved**; a polynomial instance was also **computed**). A *profile* is a smooth, nonzero solution of (31) that is periodic in the sense of (30) and satisfies, for some constant \(C\),
+\[
+|W(s,y)|\leq C(1+|y|)^{-1},\qquad |\nabla W(s,y)|\leq C(1+|y|)^{-2}
+\tag{32}
+\]
+[@AB2026, (1.2)–(1.4), p. 2].
+
+The scales differ from those of Section 4. All three dimensions of the core \(|x|\lesssim\sqrt\tau\) shrink at the same rate, and
+\[
+\text{peak speed}\sim\tau^{-1/2},\qquad
+\text{core energy}\sim\tau^{1/2},\qquad
+\|\nabla u^*\|_{L^2(\mathbb R^3)}\sim\tau^{-1/4}.
+\tag{33}
+\]
+The exponents are **computed**. A singularity with \(|u|\leq C/\sqrt\tau\) is called Type I. The forced construction, with peak speed \(\tau^{-1/2-h}\) in (12), grows faster than that.
+
+The bounds (32) allow \(u^*\) to decay as slowly as \(1/|x|\), so its energy over \(\mathbb R^3\) need not be finite, although the energy in a fixed ball stays bounded. The integral of \(|u^*|^3\) over the unit ball can grow, but at most like \(\log(1/\tau)\) (**proved**; the radial integral was **computed**). The theorem of Escauriaza, Seregin and Šverák in Section 3.4 demands that the \(L^3\) norm of a finite-energy unforced solution become unbounded at a singularity, so (32) leaves room for a singularity, but not much. Other theorems narrow the search further. Type I singularities are excluded for axisymmetric flows, and when \(J\) is the identity the period cannot be arbitrarily small for a given \(C\) (**proved**) [as recalled in @AB2026, p. 5].
+
+The computed approximate profile is consistent with these limits. It is unchanged by a rotation through \(2\pi/19\) about an axis, but it is not axisymmetric. Its vorticity is concentrated in a column along the axis and in two layers, one on each side of the plane through the centre at right angles to the axis, that are divided into nineteen spiral arms. Its period is about \(0.36\) (**claimed**) [@AB2026, p. 4 and Appendix C, pp. 70–72]. From this rounded value, one period multiplies lengths by about \(0.84\) and the remaining time by about \(0.70\) (**computed**).
+
+## 12.4 From a profile to a finite-energy solution
+
+Suppose that a profile is given. The flow \(u^*\) is singular at time \(T\), but its energy may be infinite, and its initial velocity does not have compact support. The preprint removes both defects by perturbation (**claimed**) [@AB2026, §1.3 and §§4–6].
+
+In the variables of (30), follow a small disturbance of \(W\) over one period. Without the terms that involve \(W\), the norm \(\|\nabla v\|_{L^2}\) of a disturbance \(v\) shrinks at least by the factor \(e^{-S/4}\). The terms with \(W\) change this evolution by a compact operator. Spectral theory then leaves only finitely many directions in which a disturbance can fail to decay. The proof does not need to know them. It corrects the initial velocity within a finite-dimensional space of smooth, compactly supported fields, chosen so that the components in these directions die out.
+
+The initial velocity itself is \(W(0,\cdot)\), cut off at a large radius \(r\). The cutoff is applied to a vector potential, as in (22), which keeps the divergence zero, and it changes the field by at most a multiple of \(r^{-1/2}\) in the same norm. The corrected solution \(u\), with \(T=1\), has finite energy, smooth compactly supported initial velocity, and
+\[
+\|\nabla u(t)\|_{L^2}\asymp(1-t)^{-1/4},
+\qquad
+\|\nabla(u-u^*)(t)\|_{L^2}\leq C(1-t)^{\kappa-1/4}
+\tag{34}
+\]
+for some \(\kappa\in(0,\tfrac14)\), where \(\asymp\) means bounded above and below by constant multiples [@AB2026, Theorem 1.1, p. 3]. The difference is smaller than the solution by the factor \((1-t)^\kappa\), so \(u\) becomes singular together with \(u^*\).
+
+On the torus the forced construction could rely on compact supports that never meet (Section 8.3). The repeating flow \(u^*\) reaches through all of space, so its periodic copies interact. The preprint works on a cell of large period \(L\), bounds the joint error of the cutoff and of this interaction by a multiple of \(L^{-1/2}\), and removes it by a further correction. A dilation then turns the period into one and the time of blow-up into \(L^{-2}\) [@AB2026, §6].
+
+## 12.5 From a certificate to a profile
+
+How can arithmetic prove that an exact profile exists? An elementary model shows the pattern. Let \(v\) be the unknown correction to an approximate solution that leaves a residual \(\rho\), in a complete normed space:
+\[
+\mathcal Lv+\mathcal B(v,v)=-\rho,\qquad
+\|\mathcal L^{-1}\|\leq c,\qquad
+\|\mathcal B(v,v')\|\leq b\,\|v\|\,\|v'\|.
+\tag{35}
+\]
+Here \(\mathcal L\) is linear and invertible, and \(\mathcal B\) is bilinear. If \(4bc^2\|\rho\|<1\), there is exactly one solution with \(\|v\|\leq2c\|\rho\|\) (**proved**). Indeed the map \(v\mapsto-\mathcal L^{-1}(\rho+\mathcal B(v,v))\) sends that ball into itself, since \(c(\|\rho\|+4bc^2\|\rho\|^2)\leq2c\|\rho\|\), and it shortens distances there by a factor at most \(4bc^2\|\rho\|\). The conclusion concerns an exact solution, yet the hypothesis is an inequality between three numbers: the size of the residual, a bound for the inverse and a bound for the quadratic term. The bound for the inverse is the hard one, because it concerns the response to every disturbance, not to finitely many.
+
+The preprint's certificate follows this pattern with several complications (**claimed**) [@AB2026, §§7.1–7.4 and Appendix B]. The period is unknown. The linearized equation is not invertible, since a shift of a profile in time is again a profile. The authors therefore add finitely many force terms with unknown coefficients, impose as many constraints, and use the free parameters of the approximate profiles to make every added coefficient vanish. A force appears inside the proof; the equation that results has none. The bound for the inverse is assembled from inequalities on the cells of a mesh.
+
+The conditions leave little tolerance. They force the constant that plays the part of \(c\) to exceed \(98.3\), and the exact profile to lie within \(0.017\) of an approximate one in the norm \(\|\nabla\cdot\|_{L^2}\), while the approximate profile itself has norm of order \(10^4\) [@AB2026, pp. 4, 70]. We recomputed the two bounds from the constants that the paper prints (**computed**) [@UnforcedChecks2026]. Whether data exist that satisfy all the conditions is what the certificate has to show.
+
+## 12.6 What can be checked today
+
+The table lists the parts of the unforced claim, whether each was public on 24 December 2026, and what a reader can examine.
+
+| Item | Public on 24 December 2026, in the records cited? | What a reader can examine |
+|-----|--------|------------|
+| The paper | Yes | The proof that a certificate implies blow-up. Two of its statements, Propositions B.1 and B.4, are proved only in the Lean package, and some certificate conditions are described without being written out (pp. 49, 70) |
+| The Lean package | Yes | A formal version of the implication: from formal certificate conditions, which ask at least as much as the paper's and are all written out, to the breakdown statements, without the rates. Not rebuilt by the authors after their last patch; not compiled by us |
+| The certificate | No; its hash is printed, with the words “will be released soon” | Nothing yet |
+| The computation that verifies it | No; it is described as interval arithmetic with 128 bits of precision | Nothing yet |
+
+The basis for the second column is dated. The certificate and the computation are not in the preprint, and not in the authors' repository, whose head on 24 December 2026 was still revision `ad53419de079eb8f95f60313473374624a348546`, at which the package was published; MathDB's status of that day calls them unavailable [@AB2026, pp. 1, 4; @ABLean2026, README; @MathDB2026]. A search of this kind cannot show that they exist nowhere. The package uses the same Lean and Mathlib versions as MathDB. Our source audit followed the imports of its final file through 2,257 modules with 601,314 lines and found no `sorry`, new `axiom` or `native_decide` in the code. Every theorem of the final file that concludes a breakdown has a hypothesis: that a profile exists, or that a certificate exists, or that given data satisfy the certificate's conditions (**computed**, by reading the source) [@UnforcedChecks2026]. The authors say that the package contains no such data, and that its latest form, after a patch to the certificate conditions, was not rebuilt when the repository was assembled [@ABLean2026, README]. We have not compiled it either, so its theorems stay **claimed** here.
+
+The printed hash fixes the certificate in advance. When the data appear, anyone who knows how the hash was formed can confirm that they are the announced ones. A hash says nothing about whether the data satisfy the conditions. Until the certificate and a program that verifies it are public, the unforced claim has a checkable implication and a premise that only its authors can check. Figure 6 sets this chain beside that of the forced claim.
+
+![**Figure 6 — Two chains of evidence, 24 December 2026.** Left: the forced claim, from the manuscript to MathDB's statements of C and D. Right: the unforced claim, from a certificate to all four alternatives. A dashed frame marks what is not public. Boxes labelled **claimed** rest on sources that we read; boxes labelled **Lean** are proofs that we compiled. On the right, the last box is the implication (29), proved outright; its conclusion needs every box above it.](figures/fig6-evidence.svg){width=100%}
+
+# 13. The two claims side by side
+
+Entries in the rows from “Force” to “Core” are **claimed** by the two sources; the exponents were **computed**. The rows below them record what exists and what we compiled.
+
+| | With a force | Without a force |
+|----|---------|---------|
+| Source | OpenAI, 8 September 2026; 166 pages | Alpöge and Buckmaster, 20 November 2026; 79 pages |
+| Force | Smooth, compactly supported in space and in positive time | Zero |
+| Initial velocity | Zero | Smooth and compactly supported on \(\mathbb R^3\); smooth and periodic on \(\mathbb T^3\) |
+| Alternatives | Proves C and D | Disproves A and B; proves C and D with \(f=0\) |
+| Peak speed | \(\tau^{-1/2-h}\) | \(\tau^{-1/2}\) |
+| Core | Slender, with an axisymmetric background: width \(\tau^{1/2}\), length \(\tau^{1/2-h}\); stress from pulses | All lengths \(\tau^{1/2}\); 19-fold symmetry; repeats periodically in \(\log(1/\tau)\) |
+| Role of computation | No numerical certificate; the Lean proof needs no external data | Essential: the certificate |
+| Formalized | C and D, without hypotheses | Lean source for the implications from a profile and from a certificate (claimed; not rebuilt after the last patch; not compiled by us) |
+| Not formalized | Some estimates as the manuscript prints them (Section 10.2) | That a certificate exists |
+| Compiled by us | The whole Navier–Stokes development, and our transfer to MathDB's statements | Only the implications (29) |
+| Missing | A completed referee report | The certificate, its verification, and a referee report |
+
+The two constructions answer the same difficulty in opposite ways. With a force, one may choose the flow and let the force pay for the residual; the work lies in making that payment smooth through the singular time, at every derivative order. Without a force nothing can be left over. The preprint accepts an approximate flow found by a computer and needs an exact one nearby; the work lies in bounding the response of the equations to every disturbance, with numbers.
+
+The claims are compatible, and logically almost independent (**proved**, by the quantifiers of Section 2). If the unforced claim holds, then C and D follow from it without OpenAI's construction. If it fails, the forced claim is untouched. If the forced claim holds, nothing follows about A or B. So the forced claim, even fully accepted, would leave the regularity question for unforced flow where it was, and that question is the one the second claim addresses.
+
+# 14. Current status and the questions that remain
+
+On 24 December 2026 the records stand as follows.
+
+- **C and D.** Claimed by OpenAI's manuscript, which has no completed independent referee report in the records cited here. The formal statements are proved in Lean: by OpenAI's development, which we rebuilt, and in MathDB's form by our transfer, which MathDB's verifier accepted. The November preprint also claims C and D, with zero force, as a consequence of refuting A and B.
+- **A and B.** Not settled. The November preprint claims that both are false. Its implication from a certificate can be read; its certificate is not public in the records cited (Section 12.6).
+- **Clay Mathematics Institute.** The problem page is labelled Active [@ClayStatus2026].
+- **MathDB.** The status reads “CLAIMED SOLVED - unverified”. The summary counts two unconfirmed claims and no resolution verified by experts, and it notes that the numerical certificate of the second is unavailable [@MathDB2026].
+
+MathDB's records thus show two verified Lean proofs of its formal statements beside a problem that it calls unverified. The two records answer different questions. The verifier asks whether a proof establishes a given formal statement. The status summary, which by its own record is generated automatically, reports that “no expert-verified resolution has been established”, and the record's verification fields for the problem are empty [@MathDB2026]. An expert's verification would include the reading of the statements and of the arguments, which the verifier does not perform.
+
+The next steps can be named. For the unforced claim, the release of the certificate with a program that verifies it would let others test the third link; a build of the authors' Lean package would test the first two in formal form. With that build, a proof in Lean that the released data satisfy the stated conditions would settle all four of MathDB's statements through (29), once (29) is also checked on Lean 4.33.1 against the package's own declarations instead of copies of its definitions. For the forced claim, the open task is the ordinary one: experts reading the manuscript and saying whether its written argument is complete.
+
+The preprint claims stability of its singularity up to finitely many directions in the data. Beyond that, neither claim says how typical such singularities are, what happens when the force or the data change, or how weak solutions continue after the singular time and whether they are unique. An existential statement alone answers none of these.
+
+Fefferman gives the official conditions in six pages. For the forced claim, Sections 2–3 of the manuscript provide the mechanism and a roadmap; Sections 4–9 carry the profile and correction estimates; Section 10 supplies the force extension and the nonexistence conclusion. For the unforced claim, Section 1 of the preprint states the theorems and the ideas; Sections 4–6 pass from a profile to blow-up; Section 7 and Appendix B pass from a certificate to a profile, and Appendix C describes the computation that found the approximate one.
 
 # Notation key {-}
 
 These symbols are defined where used; the key gives a route back to them.
 
 | Symbol | Meaning | Section |
-|---|---|---|
+|------|-----------|---|
 | \(x,t;\ u,p;\ u_0,f,\nu\) | Position, time; velocity, pressure; initial velocity, force, positive viscosity | 1 |
 | \(\nabla,\Delta;\ \omega=\nabla\times u\) | Spatial gradient and Laplacian; vorticity | 1, 3.4 |
 | \(E(t),\ \|u\|_{L^p}\) | Kinetic energy; spatial \(p\)-norm | 1, 3.4–4 |
 | \(\mathbb R^3,\mathbb T^3\) | Whole space; unit periodic cell with opposite faces identified | 2 |
-| A, B; C, D | Unforced existence alternatives; forced breakdown alternatives | 2 |
+| A, B; C, D | Unforced existence alternatives; breakdown alternatives (a smooth force allowed, possibly zero) | 2 |
 | \(\lambda\) | Parabolic scaling factor in (10); a separate profile parameter in the smallness schedule | 4 |
 | \(\tau=1-t,\ h\) | Time to the normalized singularity; sufficiently small positive profile parameter | 4 |
 | \(R,L,U\) | Core radial width, axial length, leading speed scale | 4 |
@@ -570,6 +765,9 @@ These symbols are defined where used; the key gives a route back to them.
 | \(\varepsilon=q^h,\ \sigma_j;\ P,J_\theta,J_z\) | Small parameter, residual order in its powers; three moment defects | 7.2 |
 | \(v,P\) | Competing velocity and pressure; \(P\) here differs from the moment defect | 8.2 |
 | \(\phi_R,\chi_R;\ A_R,B_R\) | Spatial cutoffs; localized gradient and velocity norms | 10.2 |
+| \(T;\ s=\log(T/\tau),\ y=x/\sqrt\tau\) | Blow-up time; self-similar clock and position | 12.3 |
+| \(u^*;\ W,Q;\ S,J\) | Repeating flow; its profile and pressure; period and isometry | 12.3 |
+| \(\mathcal L,\mathcal B;\ b,c,\rho\) | Linear and quadratic parts of the model (35); their bounds and the residual | 12.5 |
 
 # References {-}
 

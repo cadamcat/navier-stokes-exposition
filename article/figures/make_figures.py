@@ -14,7 +14,7 @@ from pathlib import Path
 C = dict(
     paper="#F7F4EC", raised="#FBF8F1", ink="#1C1B19", muted="#5E5B55", rule="#D8D2C4",
     proved="#2F6B4F", claimed="#B7791F", heuristic="#8A8780",
-    velocity="#4F5D8A", viscous="#2E7D86", force="#A34F3A", stress="#7A4A6E", energy="#8E8458",
+    velocity="#4F5D8A", viscous="#2E7D86", force="#A34F3A", stress="#7A4A6E", energy="#8E8458", lean="#2B5C9E",
 )
 SANS = "'Source Sans 3', sans-serif"
 MATH = "KaTeX_Math, serif"
@@ -85,7 +85,7 @@ def subsc(letter, sign):
 
 def st_word(kind):
     col = C["proved"] if kind == "computed" else C[kind]
-    return f'<tspan fill="{col}" font-weight="600">{esc(kind)}</tspan>'
+    return f'<tspan fill="{col}" font-weight="600">{esc("Lean" if kind == "lean" else kind)}</tspan>'
 
 
 def line(x1, y1, x2, y2, col, w=2.2):
@@ -220,14 +220,15 @@ def fig1():
     body, form = 32, 36
     b = [block(W/2, 65, ["every viscosity " + mi("ν") + "&gt;0"], form, "middle", weight=600)]
     for x, name in [(356, "whole space"), (1044, "unit torus")]:
-        b.append(block(x, 140, [name], body, "middle", weight=600))
-    b.append(block(60, 210, ["global smooth existence"], body, weight=600))
+        b.append(block(x, 122, [name], body, "middle", weight=600))
+    b.append(block(60, 176, ["global smooth existence"], body, weight=600))
+    b.append(block(W/2, 214, [st_word("claimed") + " to fail · November 2026, without a force"], body, "middle"))
     for x, letter in [(36, "A"), (724, "B")]:
         b.append(rect(x, 238, 640, 214, C["rule"], 1.6))
         b.append(block(x+24, 288, [letter], form, weight=600))
         b.append(block(x+24, 348, ["every admissible initial velocity;", "force = 0"], body, leading=44))
     b.append(block(60, 494, ["admissible breakdown"], body, weight=600))
-    b.append(block(W/2, 532, [st_word("claimed") + " · announced 2026 construction"], body, "middle"))
+    b.append(block(W/2, 532, [st_word("claimed") + " · September 2026, with a force; also, with zero force, November 2026"], body, "middle"))
     # One shared claimed frame covers both forced-breakdown alternatives.
     b.append(rect(36, 552, 1328, 346, C["claimed"], 2.2))
     b.append(line(700, 552, 700, 898, C["claimed"], 2.2))
@@ -240,14 +241,15 @@ def fig1():
         b.append(line(x+24, 770, x+616, 770, C["rule"], 1.6))
         b.append(block(x+24, 834, rows, body))
     b.append(block(W/2, 970, ["The official formulation asks for any one alternative."], body, "middle"))
-    b.append(block(W/2, 1030, ["A/B remain open in the sources reviewed"], body, "middle", fill=C["muted"]))
+    b.append(block(W/2, 1030, ["on 24 December 2026, neither claim is confirmed by independent experts in the records cited"], body, "middle", fill=C["muted"]))
     src = "\n".join(b)
     require("fig1", src, ["every viscosity", "ν", ">0", "whole space", "unit torus", "global smooth existence", "admissible breakdown",
         "every admissible initial velocity;", "force = 0", "choose initial velocity and smooth force;", "exclude every global admissible pair",
         "uniformly finite whole-space energy", "periodic velocity and pressure", "The official formulation asks for any one alternative.",
-        "announced 2026 construction", "claimed", "A/B remain open in the sources reviewed"])
+        "September 2026, with a force", "to fail · November 2026, without a force", "claimed", "neither claim is confirmed by independent experts in the records cited",
+        "also, with zero force, November 2026"])
     return svg(W, H, src, "The four alternatives", "The film's balanced A–D matrix: whole space and unit torus in columns, "
-        "global smooth existence and admissible breakdown in rows. No implication runs between the rows.")
+        "global smooth existence and admissible breakdown in rows, with the two claims of 2026 marked above the rows they address.")
 
 
 # ---------- figure 2 ----------
@@ -669,6 +671,51 @@ def fig5():
         "The compact support is rescaled and periodically repeated for D. A and B remain outside the argument arrows.")
 
 
+# ---------- figure 6 ----------
+
+def fig6():
+    W, H = 1400, 1300
+    body, form = 32, 36
+    b = []
+
+    def box(x, y, h, status, rows, col, missing=False):
+        b.append(rect(x, y, 636, h, C["muted"] if missing else col, 2.4, C["paper"] if missing else None,
+                      dash="12 9" if missing else None))
+        b.append(block(x + 24, y + 48, [status], body))
+        b.append(block(x + 24, y + 94, rows, body, leading=42))
+
+    lx, rx = 36, 728
+    for x, head in [(lx, "with a force"), (rx, "without a force")]:
+        b.append(block(x + 318, 60, [head], form, "middle", weight=600))
+    cl, le = st_word("claimed"), st_word("lean")
+    box(lx, 96, 158, cl, ["manuscript, 166 pages:", "a smooth force and a singular flow"], C["claimed"])
+    box(lx, 330, 200, le + " · rebuilt by us", ["OpenAI’s development proves", "its statements of C and D,", "without hypotheses"], C["lean"])
+    box(lx, 606, 200, le + " · accepted by MathDB’s verifier", ["our transfer proves", "MathDB’s statements of C and D,", "on MathDB’s toolchain"], C["lean"])
+    box(rx, 96, 158, cl + " · not public", ["certificate and the computation", "that verifies it"], C["claimed"], missing=True)
+    box(rx, 330, 200, cl, ["a certificate gives a profile:", "paper, and Lean source", "that we did not compile"], C["claimed"])
+    box(rx, 606, 200, cl, ["a profile gives blow-up:", "paper, and Lean source", "that we did not compile"], C["claimed"])
+    box(rx, 882, 158, le + " · compiled by us", ["the package’s formal conclusions would", "settle all four of MathDB’s statements"], C["lean"])
+    for x, y0, y1 in [(lx, 254, 330), (lx, 530, 606), (rx, 254, 330), (rx, 530, 606), (rx, 806, 882)]:
+        b.append(arrow(x + 318, y0 + 8, x + 318, y1 - 6, C["ink"], 2.6, 12))
+    b.append(block(lx + 338, 302, ["formalized; see 10.2"], body, fill=C["muted"]))
+    b.append(arrow(lx + 318, 814, lx + 318, 1090, C["ink"], 2.6, 12))
+    b.append(arrow(rx + 318, 1048, rx + 318, 1090, C["ink"], 2.6, 12))
+    b.append(block(lx + 318, 1138, ["C and D, as formally stated"], form, "middle", weight=600))
+    b.append(block(rx + 318, 1138, ["not A, not B; C and D"], form, "middle", weight=600))
+    b.append(block(lx + 318, 1186, ["A and B stay undecided"], body, "middle", fill=C["muted"]))
+    b.append(block(rx + 318, 1186, ["only if every box above holds"], body, "middle", fill=C["muted"]))
+    b.append(rect(60, 1230, 60, 32, C["muted"], 2.4, C["paper"], dash="12 9"))
+    b.append(block(138, 1257, ["not public on 24 December 2026, in the records cited"], body, fill=C["muted"]))
+    src = "\n".join(b)
+    require("fig6", src, ["with a force", "without a force", "certificate and the computation", "not public", "without hypotheses",
+        "accepted by MathDB’s verifier", "that we did not compile", "compiled by us", "C and D, as formally stated", "not A, not B; C and D",
+        "A and B stay undecided", "only if every box above holds", "not public on 24 December 2026, in the records cited",
+        "the package’s formal conclusions would"])
+    return svg(W, H, src, "Two chains of evidence", "Two columns of boxes joined by arrows. Left: manuscript, OpenAI's Lean "
+        "development, our transfer to MathDB's statements, conclusion C and D. Right: an unpublished certificate, a profile, "
+        "blow-up without a force, our Lean implication from the package's formal conclusions, conclusion not A, not B, C and D.")
+
+
 def main():
     cores = check_math()
     print("math ok", " ".join(f"tau={t:.2f} R={R:.4f} L={L:.4f}" for t, R, L in cores))
@@ -678,6 +725,7 @@ def main():
         ("fig3-annulus-cone.svg", fig3),
         ("fig4-cycle.svg", fig4),
         ("fig5-tracks.svg", fig5),
+        ("fig6-evidence.svg", fig6),
     ]
     for name, fn in writers:
         src = fn()

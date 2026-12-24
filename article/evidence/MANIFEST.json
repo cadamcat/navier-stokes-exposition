@@ -1,11 +1,11 @@
 {
-  "package_version": "1.1.0",
-  "scope": "Distributed exact calculations, source audit and Lean rerun evidence; no public deposit implied",
+  "package_version": "1.2.0",
+  "scope": "Distributed exact calculations, source audits, Lean rerun, statement bridge and MathDB verification records; no public deposit implied",
   "files": [
     {
       "path": "README.md",
-      "sha256": "c5e2cf1a6297bcead75b74c72ff2fb65ee47f8a334f34be4fcb741b6ef232f7d",
-      "bytes": 7736
+      "sha256": "aa4f622dcfb4fb5e872ea350b9278e7d351a26774d01fe687b0a6a689902c09c",
+      "bytes": 10844
     },
     {
       "path": "lean-rerun/axioms.exit",
@@ -74,6 +74,11 @@
       "supplied_original_sha256": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88"
     },
     {
+      "path": "mathdb/verification-records.json",
+      "sha256": "bc1c6b37c2bd2dfc067b99b2eae539486e883f26d1a4a0bc54e03be1963bb1c9",
+      "bytes": 5507
+    },
+    {
       "path": "refs/formal-conjectures-NavierStokes.lean",
       "sha256": "f446284f2aa54375f558c263a580b34e2e7bc9f44a28829637199cc72257d25d",
       "bytes": 13691
@@ -92,6 +97,51 @@
       "path": "refs/openai-manuscript-archive-index.json",
       "sha256": "a067f037720cfd1798018e5c1b993dc344ecac9833a6b0c95b41fcced4388ef5",
       "bytes": 2078
+    },
+    {
+      "path": "unforced/audit_package.py",
+      "sha256": "0f7c535275c5257408d1ea42c89e49a982efaf567734cccc21910c7dd21d3255",
+      "bytes": 6839
+    },
+    {
+      "path": "unforced/bridge-check.json",
+      "sha256": "c1a098e150d04e69a31b0e9c7ab61f78f27ec608b397ec343f2414a118209dbb",
+      "bytes": 663
+    },
+    {
+      "path": "unforced/bridge-control.log",
+      "sha256": "98b26035dcd952844fd8c92b97e640106bc0330b24d2b5dcce4bed49bcc25fc4",
+      "bytes": 566
+    },
+    {
+      "path": "unforced/bridge.lean",
+      "sha256": "8316565b02dcefe3e680b390153bac9ad03209ff957aaae7909775620899ffb0",
+      "bytes": 7686
+    },
+    {
+      "path": "unforced/bridge.log",
+      "sha256": "a50481cf6d13176ac95959e905ae3902ac9374ba262d0fe68092cfd5cc8048e9",
+      "bytes": 364
+    },
+    {
+      "path": "unforced/check_selfsimilar.py",
+      "sha256": "ce04de1252ef0c3044582bad301972fe7bb06ae464c97be1ad0e6b1d603a67fc",
+      "bytes": 7063
+    },
+    {
+      "path": "unforced/make_bridge.py",
+      "sha256": "f7bce925369c152b75e71a88b32b58b3ec6a5dd01ed7ea9d34409d002bd31cf0",
+      "bytes": 2783
+    },
+    {
+      "path": "unforced/package-audit.json",
+      "sha256": "d667719cdccaf9f07d034e69cd983e43ad23cad6b13116f0f2e4e1515a2c242d",
+      "bytes": 5972
+    },
+    {
+      "path": "unforced/selfsimilar.json",
+      "sha256": "45d4095d88773a0def9f0b19d1320843e83c2a19ded0c6e2f1323f4de83be5aa",
+      "bytes": 2804
     },
     {
       "path": "verify/acceptance.json",

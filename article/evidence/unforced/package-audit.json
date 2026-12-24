@@ -1,0 +1,233 @@
+{
+ "scope": "lexical reading of the published sources; not compiled, no axiom list printed by us",
+ "commit": "ad53419de079eb8f95f60313473374624a348546",
+ "paper_sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+ "toolchain": "leanprover/lean4:v4.33.1",
+ "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+ "solution_closure": {
+  "root": "Solution",
+  "modules": 2257,
+  "lines": 601314,
+  "module_list_sha256": "06e236243d7afefc3cffc3dbe6658f7b5c079c1eda285e5fa34d8802083dd124",
+  "external_imports": [
+   "Mathlib",
+   "Mathlib.Analysis.Calculus.BumpFunction.Convolution",
+   "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension",
+   "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+   "Mathlib.Analysis.Calculus.BumpFunction.Normed",
+   "Mathlib.Analysis.Calculus.ContDiff.Convolution",
+   "Mathlib.Analysis.Calculus.ContDiff.Polynomial",
+   "Mathlib.Analysis.Calculus.LineDeriv.Measurable",
+   "Mathlib.Analysis.Calculus.MeanValue",
+   "Mathlib.Analysis.Calculus.ParametricIntegral",
+   "Mathlib.Analysis.Calculus.Rademacher",
+   "Mathlib.Analysis.Complex.Basic",
+   "Mathlib.Analysis.Convolution",
+   "Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff",
+   "Mathlib.Analysis.Distribution.SchwartzSpace.Deriv",
+   "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier",
+   "Mathlib.Analysis.Fourier.Inversion",
+   "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform",
+   "Mathlib.Analysis.SpecialFunctions.JapaneseBracket",
+   "Mathlib.Analysis.SpecialFunctions.PolarCoord",
+   "Mathlib.Geometry.Manifold.Algebra.Monoid",
+   "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+   "Mathlib.MeasureTheory.Constructions.HaarToSphere",
+   "Mathlib.MeasureTheory.Function.ContinuousMapDense",
+   "Mathlib.MeasureTheory.Function.L2Space",
+   "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+   "Mathlib.MeasureTheory.Integral.MeanInequalities",
+   "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+   "Mathlib.MeasureTheory.Measure.SeparableMeasure",
+   "Mathlib.RingTheory.Polynomial.Bernstein"
+  ],
+  "forbidden_code_tokens": []
+ },
+ "all_lean_files": {
+  "files": 2271,
+  "lines": 616060
+ },
+ "statement_files_open_proofs": {
+  "CellLayerChallenge.lean": 3,
+  "CellLayerTheorems.lean": 3,
+  "CertificateChallenge.lean": 1,
+  "Challenge.lean": 3,
+  "CoerciveChallenge.lean": 4,
+  "ExtendedCertificateChallenge.lean": 3,
+  "ExtendedCoerciveChallenge.lean": 3,
+  "FractionalCellSystemChallenge.lean": 1,
+  "FractionalCertificateChallenge.lean": 1,
+  "FractionalChallenge.lean": 2
+ },
+ "challenge_definitions": {
+  "Space": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "unitVector": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "divergenceAt": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "sumSecondPartialsAt": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "gradientAt": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "advectionAt": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "IsSmoothSolution": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "BreakdownOnSpace": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "BreakdownOnTorus": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "SimilarityResidual": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "PeriodicSimilarityProfileExists": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "IsTestFunction": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "IsWeakGradient": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "IsSpaceTimeTestField": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "weakSimilarityIntegrand": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ],
+  "WeakPeriodicSimilarityProfileExists": [
+   [
+    "Breakdown/Defs.lean",
+    true
+   ]
+  ]
+ },
+ "breakdown_theorems": [
+  {
+   "theorem": "breakdown_on_space",
+   "hypothesis": "PeriodicSimilarityProfileExists",
+   "conclusion": "BreakdownOnSpace"
+  },
+  {
+   "theorem": "breakdown_on_torus",
+   "hypothesis": "PeriodicSimilarityProfileExists",
+   "conclusion": "BreakdownOnTorus"
+  },
+  {
+   "theorem": "breakdown_on_space_of_weak",
+   "hypothesis": "WeakPeriodicSimilarityProfileExists",
+   "conclusion": "BreakdownOnSpace"
+  },
+  {
+   "theorem": "fractional_breakdown_on_space",
+   "hypothesis": "RotatingFractionalProfileExists α",
+   "conclusion": "FractionalBreakdownOnSpace α"
+  },
+  {
+   "theorem": "fractional_breakdown_on_torus",
+   "hypothesis": "RotatingFractionalProfileExists α",
+   "conclusion": "FractionalBreakdownOnTorus α"
+  },
+  {
+   "theorem": "certificate_breakdown_on_space",
+   "hypothesis": "CertificateHypothesis",
+   "conclusion": "BreakdownOnSpace"
+  },
+  {
+   "theorem": "extended_certificate_breakdown_on_space",
+   "hypothesis": "ExtendedCertificateHypothesis",
+   "conclusion": "BreakdownOnSpace"
+  },
+  {
+   "theorem": "fractional_certificate_breakdown",
+   "hypothesis": "SteadyCert.FracCertificateHypothesis α",
+   "conclusion": "FractionalBreakdownOnSpace α ∧ FractionalBreakdownOnTorus α"
+  },
+  {
+   "theorem": "fractional_breakdown_of_cell_system",
+   "hypothesis": "CellSystemCondition c D A M MD RD X",
+   "conclusion": "FractionalBreakdownOnSpace (501 / 500) ∧ FractionalBreakdownOnTorus (501 / 500)"
+  },
+  {
+   "theorem": "breakdownOnSpace_of_cell_system_condition",
+   "hypothesis": "CellSystemCondition D X R T Y N B",
+   "conclusion": "BreakdownOnSpace"
+  },
+  {
+   "theorem": "breakdownOnTorus_of_cell_system_condition",
+   "hypothesis": "CellSystemCondition D X R T Y N B",
+   "conclusion": "BreakdownOnTorus"
+  },
+  {
+   "theorem": "breakdownOnSpaceAndTorus_of_cell_system_condition",
+   "hypothesis": "CellSystemCondition D X R T Y N B",
+   "conclusion": "BreakdownOnSpace ∧ BreakdownOnTorus"
+  }
+ ],
+ "published_file_types": {
+  ".gitignore": 1,
+  ".json": 7,
+  ".lean": 2271,
+  ".md": 2,
+  ".pdf": 1,
+  ".toml": 1,
+  "lean/NOTICE": 1,
+  "lean/lean-toolchain": 1
+ },
+ "files_containing_certificate_hash_as_text": []
+}

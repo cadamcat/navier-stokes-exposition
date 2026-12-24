@@ -7,19 +7,20 @@ the article. A row may cover several parts of one displayed calculation.
 **proved** denotes accepted published mathematics or a complete elementary
 argument given in the article. **claimed** denotes a source assertion without
 independent mathematical refereeing established here. **computed** denotes the
-specified exact calculation in the accompanying [evidence package, version 1.1](evidence/README.md). **Lean** denotes the identified formal statement
-with the attributed execution scope. **heuristic** denotes an explanatory model.
+specified exact calculation in the accompanying [evidence package, version 1.2.0](evidence/README.md). **Lean** denotes the identified formal statement,
+compiled by us with the stated execution scope; a formal theorem that we read but did not
+compile stays **claimed**. **heuristic** denotes an explanatory model.
 Definitions, requirements and source records below are non-theorem entries;
 they do not inherit a mathematical proof label merely by being cited.
 
 All citation keys resolve in SOURCES.md and refs.bib. No result of the announced
-construction is credited to the exposition author.
+constructions is credited to the exposition author.
 
 ## Problem and elementary framework
 
 | ID | Article locator and assertion | Status | Source or argument; limit |
 |---|---|---|---|
-| P01 | Summary: announcement on 8 September 2026, attributed to OpenAI, claiming C/D and attributing the written proof and Lean formalization to an internal AI system | Source record | Announcement2026; Manuscript2026 author line and Theorem 1.1. Institutional announcement, not acceptance. |
+| P01 | Summary, §13: announcement on 8 September 2026, attributed to OpenAI, claiming C/D and attributing the written proof and Lean formalization to an internal AI system | Source record | Announcement2026; Manuscript2026 author line and Theorem 1.1. Institutional announcement, not acceptance. |
 | P02 | Summary, §8: every positive viscosity; zero initial data; compact smooth positive-time force; compact pre-singular velocity/pressure; bounded energy; unbounded speed | claimed; corresponding formal endpoints Lean | Manuscript2026, Theorem 1.1. Endpoint formal record in L01–L03 below; not independently reconstructed analytically here. |
 | P03 | §§1–2, (1): velocity, pressure, viscosity, force, incompressibility and initial condition | Definition / official requirement | Fefferman2006, (1)–(3). Density normalized to one. |
 | P04 | §1, (2): material acceleration is the derivative along a particle path | proved | Chain rule, with the explicitly assumed smooth trajectory and velocity. |
@@ -29,6 +30,7 @@ construction is credited to the exposition author.
 | P08 | §1, (4): a smooth function can be flat at a point without being locally zero or analytic | proved | Derivative/exponential-decay argument given immediately after (4). |
 | P09 | §1, (5): energy differs from a pointwise speed bound | Definition and proved observation | Square integral definition; concentration calculation (13) supplies an explicit scale illustration. |
 | P10 | §2: official A/B unforced universal existence, C/D existential forced nonexistence with bounded energy on the whole space in C and in the smooth periodic class in D, each for every positive viscosity | Official requirement | Fefferman2006, alternatives A–D; table is a transcription, not a new theorem. |
+| P17 | §2: with zero force admissible, a disproof of A proves C, and a disproof of B proves D | proved | Negate the universal quantifiers of A and B; u(x,t)→c·u(x,ct), p→c²·p(x,ct) changes viscosity ν to cν and preserves admissibility, the energy bound up to a constant and periodicity. UnforcedChecks2026 checks the scaling on a polynomial instance. No converse from a nonzero force. |
 | P11 | §2: any one alternative is accepted by the official formulation | Official requirement | Fefferman2006, paragraph before A–D. No award decision inferred. |
 | P12 | §2, (6)–(7): all initial and force decay conditions, with point-independent constants | Official requirement | Fefferman2006, (4), (5), (8), (9); domain includes all nonnegative times. |
 | P13 | §2: force need not be small, analytic or divergence-free | Source comparison | None is an added condition in official C/D. The witness must still meet P12. |
@@ -89,6 +91,7 @@ construction is credited to the exposition author.
 | C19 | §8.1: localization, force jets and smooth compact positive-time extension | claimed | Manuscript2026 §§10.1–10.2, Lemmas 10.2–10.3. |
 | C20 | §8.1: compact smooth force and zero data satisfy official witness decay | proved implication | Bound derivatives and polynomial weights on compact support; zero datum has zero derivatives/divergence. Conditional on C19's witness. |
 | C21 | §8.1: analytic/locally zero force obstructs this particular structured mechanism | claimed, preprint | CIV2026 Theorem 1.1 (1.5)–(1.8), Remark 1.2(a)–(b), pp. 3–4. Suitable weak solution smooth on compact pre-singular subsets; anisotropic bounds on the angular mean through total radial/axial derivative order two; exact axisymmetry on a nonempty core at each time; force uniformly bounded in spatial C2 up to the candidate time, independently of the force's local pre-singular spatial analyticity. Not unrestricted regularity. |
+| C27 | §8.1: the unforced claim's computed profile is not axisymmetric, so C21 does not concern it | Source comparison | AB2026 p. 4; CIV2026 Theorem 1.1 assumes exact axisymmetry on a nonempty core at each time. |
 | C22 | §8.2: full energy and integrated dissipation bound | claimed | Manuscript2026 Lemma 10.4. B19 alone does not establish it. |
 | C23 | §8.2: comparison with every smooth uniformly finite-energy competitor without derivative/pressure decay | claimed; formal finishing theorem Lean | Manuscript2026 §10.3, Lemma 10.5, pp. 121–123; Lean2026 whole-space uniqueness. Formal proof has a different intermediate pressure bound. |
 | C24 | §8.2: compactness plus comparison excludes a global smooth competitor with bounded energy on the whole space | proved conditional argument | A continuous field is bounded on K×[0,1]; this contradicts the same field's asserted pre-singular unbounded speeds. |
@@ -108,8 +111,8 @@ construction is credited to the exposition author.
 | L07 | §9.2: MemLp prevents real-integral default from masquerading as finite energy | Source/definition comparison | Explicit `.integrable` and integral fields read. Physical finite energy and smoothness imply the stated MemLp condition. |
 | L08 | §9.2: ordinary ambient smooth competitor satisfies within-domain formal smoothness | proved direction / source comparison | Restriction to the closed future domain. General converse extension theorem not reproved or needed for this exclusion direction. |
 | L09 | §9.2: no missing official clause found on the stated reading | Bounded assessment | P10–P15 and L04–L08; not library-wide or human-expert certification. |
-| L10 | §9.3: MathDB targets C,D,A,B; eleven predicate bodies match | computed source comparison | MathDBTargets2026, FormalConjectures2026, Calculations2026 source audit; hashes and source copies compared. Not four proofs. |
-| L11 | §9.3: Lean/toolchain and Mathlib version mismatch; no MathDB import/adoption established | Source record | MathDB target manifests versus proof pins; no port attempted. |
+| L10 | §9.3: MathDB targets C,D,A,B; eleven predicate bodies match; no statement of the failure of A or B; statements marked as not reviewed by a person; the problem folder also holds two further copies of A and B | computed source comparison; source record | MathDBTargets2026 records, statement files and README; FormalConjectures2026; Calculations2026 source audit; hashes and source copies compared. Not four proofs. problem.toml at a112aa39 lists six tasks: the four statements of the record and two copies of A and B with the same definitions and statement plus two auxiliary lemmas; (29) was checked against the four only. |
+| L11 | §9.3: MathDB and OpenAI's development use different Lean and Mathlib versions | Source record | MathDB target manifests versus proof pins. The port is M02. |
 | L12 | §10.1: 609 modules/382,514 lines and no prohibited tokens in project submission closure | computed lexical audit | Calculations2026 enumerated import closure. External library bodies and elaborated axiom dependencies are outside scope. |
 | L13 | Summary, §10.1: own source build at the pinned revision, with Mathlib compiled files from its binary cache; 11,424 jobs, 103 minutes 23.528 seconds wall time, exit 0 | Execution record; endpoints Lean | Rerun2026 commit.txt, toolchain.txt, runner.sh, runner.log, cache.log, build.log and build.exit. Rented cloud Linux VM, 8 vCPUs, 50 GB RAM, 9 November 2026. |
 | L14 | §10.1, (26): the authors' formalization record lists both endpoints with zero sorry and the three standard axioms, and calls its review self-assessed | Source record (authors' metadata) | Lean2026 `formalization.yaml` at the pinned revision. Rerun2026 supplies separate execution receipts agreeing with these axiom lists. |
@@ -118,16 +121,52 @@ construction is credited to the exposition author.
 | L17 | §10.2, (27)–(28): pressure-flux expressions differ, and the formal estimate is used | Source comparison, independently confirmed | BCH2026 Example 3.3; Manuscript2026 (10.19); Lean2026 PressureFlux and WholeSpaceUniqueness. No implication between bounds asserted. |
 | L18 | §10.2: differences do not themselves refute C/D or identify forbidden endpoint axioms | Logical scope | L16–L17 concern intermediate proofs; L14 and L25 report endpoint axioms. Not an independent proof of all analytic assertions in either source. |
 | L19 | §10.3: Lei–Ren I/II give mathematical engagement, II posted 4 November | Source record | LeiRenI2026 and LeiRenII2026 abstracts/scope; not a full refereeing certificate. |
+| L29 | §10.3: on 24 December 2026 the publisher's PDF had the same SHA-256 and the pinned Lean revision was the head of OpenAI's repository | Dated source record | Manuscript2026 hash recomputed; Lean2026 repository head queried. |
 | L20 | §10.3: two recovered manuscript editions, later historical attribution expanded to named amplification predecessors and forced Leray–Hopf nonuniqueness | computed archival/source comparison | Calculations2026 manuscript-version record; Manuscript2026 §1.1 pp. 2–3 names Córdoba, Martínez-Zoroa, Zheng, Albritton, Brué and Colombo; archived bytes decoded before comparison. No claim of exhaustive capture or harmlessness of every edit. |
-| L21 | Summary, §10.3: Clay Active; MathDB Open/null verification; the authors' formal record lists the standard axioms | Dated source records | ClayStatus2026, MathDB2026 and Lean2026 review metadata. Conflicting status layers preserved rather than adjudicated. |
-| L22 | Summary, §11: no completed independent referee report/Clay recognition established here | Bounded finding | Sources and reception records enumerated in SOURCES.md. A search cannot establish absence of every possible review. |
-| L23 | §§2,11: forced C/D do not settle unforced A/B | proved quantifier comparison; open status in cited records | A/B fix f=0; C/D choose f. No claim that every nonzero force causes breakdown. |
-| L24 | §11: typicality, perturbation stability and weak-continuation uniqueness are not supplied by the existential endpoints | Logical scope | Final theorem types and Manuscript2026 Theorem 1.1; no new theorem about these questions claimed. |
+| L21 | Summary, §§10.1, 14: on 24 December 2026 Clay says Active; MathDB says “CLAIMED SOLVED - unverified” and counts two unconfirmed claims | Dated source records | ClayStatus2026 and MathDB2026, with selected fields in evidence/mathdb/verification-records.json. Status labels, not assessments by this article. |
+| L22 | Summary, §14: no completed independent referee report or Clay recognition of either claim in the records cited | Bounded finding | Sources and reception records enumerated in SOURCES.md. A search cannot establish absence of every possible review. |
+| L23 | Summary, §§2, 11.5, 13, 14: forced C/D do not settle unforced A/B | proved quantifier comparison; A and B not settled in cited records | A/B fix f=0; C/D choose f. No claim that every nonzero force causes breakdown. |
+| L24 | §14: typicality, general perturbation stability and weak-continuation uniqueness are not supplied by the existential endpoints | Logical scope | Final theorem types, Manuscript2026 Theorem 1.1 and AB2026 Theorem 1.1. The preprint claims stability up to finitely many directions (p. 3); no other result about these questions is claimed. |
 | L25 | Summary, §10.1, (26): our own axiom check prints exactly propext, Classical.choice and Quot.sound for each endpoint, exit 0 | Execution record; endpoints Lean | Rerun2026 runner.sh imports NavierStokes.ComparatorSolution; axioms.log and axioms.exit. |
 | L26 | Summary, §10.1: Comparator compares challenge and solution statements; nanoda and Lean default kernels accept, exit 0 | Execution record; endpoints Lean | Rerun2026 comparator.log and comparator.exit; repository configuration ComparatorChallenges/NavierStokes.json. Recorded tool versions and invocation boundary in evidence/README.md. |
 | L27 | §10.1: four build sorry warnings, two Navier–Stokes and two Euler, are challenge placeholders outside the solution imports | Execution record and computed source audit | Rerun2026 build.log; Calculations2026 enumerated submission import closure. No solution sorry axiom appears in L25. |
 | L28 | Summary, §10.1: rerun does not referee the manuscript or check official-statement correspondence; cache, toolchain and Comparator tools trusted | Verification scope | Rerun2026 runner and documented Comparator trust assumptions; clause-by-clause source reading L04–L09 is unchanged. Mathematical construction remains claimed. |
 
-The proposed figures are explanatory material, not additional numerical evidence.
+## Our Lean proof of MathDB's statements
+
+| ID | Article locator and assertion | Status | Source or argument; limit |
+|---|---|---|---|
+| M01 | §§11.1–11.2: `Submission.solution : Problem.Target` for C and for D, by field-by-field conversion from OpenAI's theorems | Lean | NSBreakdown2026 Submission.lean at the two revisions. Conversions hold by unfolding definitions; initial and force conditions go from OpenAI's copy to MathDB's, a competing solution the other way. |
+| M02 | §11.3: 608 modules moved to Lean 4.33.1 and Mathlib v4.33.1, 116 changed; renamed core lemmas, seven side goals, names and line breaks for MathDB's scanner; statements and definitions unchanged | Source record | NSBreakdown2026 README, THIRD_PARTY.md and BACKPORT.patch; the definition file and the two endpoint files compared byte for byte with Lean2026. |
+| M03 | §11.4: local builds against MathDB's files identified by hash; three standard axioms; two controls failed as required | Execution record; endpoints Lean | NSBreakdown2026 docs/verification.md. Comparator was not run on this repository by us. |
+| M04 | Summary, §11.4: MathDB's verifier accepted C at 11:01 UTC and D at 11:22 UTC on 23 December 2026, with the stages, reason, toolchain, kernel replay, library audit and module cache listed | Dated source record | MathDBProofs2026; selected fields in evidence/mathdb/verification-records.json. The stage names and the quoted replay and audit fields are MathDB's; the records do not describe them further. Module cache: C reused 0, kept 595; D reused 588, kept 607. That D's reused modules came from the check of C is our inference. |
+| M05 | §11.5: the check settles the formal statements; it is not a second proof of the mathematics, a review of the manuscript, a judgement of fidelity to Fefferman, or a statement about A or B | Logical scope | M01–M04, L04–L09, L16–L18; MathDBTargets2026 README on what a proof settles. |
+
+## The unforced claim
+
+| ID | Article locator and assertion | Status | Source or argument; limit |
+|---|---|---|---|
+| U01 | Summary, §12.1: smooth data without force that blow up in finite time, on R3 with compact support and bounded energy, and on T3 | claimed | AB2026 abstract and Theorem 1.1. Depends on U02, U03 and U04. |
+| U02 | §§12.1, 12.4, (34): a profile gives such blow-up, with the stated rates and convergence | claimed | AB2026 Theorem 1.1 p. 3, §1.3, §§4–6, Lemmas 4.4, 5.1, 6.1–6.3. Architecture and statements read; estimates not audited. ABLean2026 contains a formal version without rates, not compiled by us. |
+| U03 | §§12.1, 12.5: a certificate gives a profile; explicit conditions on finitely many functions and numbers give a certificate | claimed | AB2026 Theorem 7.1 p. 35 (a certificate includes estimates for every perturbation, p. 3) and Proposition B.14 pp. 49, 69–70; Propositions B.1 and B.4 are proved only in ABLean2026. |
+| U04 | Summary, §§12.1, 12.6, 14, Figures 1 and 6: a certificate exists and has been verified by a rigorous computation | claimed; not public in the records cited | AB2026 p. 4. Neither the data nor the computation was public on 24 December 2026 in the records cited: not in AB2026 (p. 1, “will be released soon”), not in ABLean2026 (README) at `ad53419d`, still the repository head on that day (U17), and MathDB2026 (status of 24 December 2026, 08:46 UTC) calls them unavailable. A search cannot establish absence elsewhere (L22). |
+| U05 | §12.2: the paper leaves the passage from a singular solution to nonexistence of every global competitor to its formal proof; uniqueness results are named in the notes | Source record | ABLean2026 lean/README.md, section “Theorem 1.1”, citing Tao2013. |
+| U06 | Contribution, §12.2, (29): the package's formal conclusions imply MathDB's C and the negation of its A, and MathDB's D and the negation of its B (`space_gives_C`, `space_refutes_A`, `torus_gives_D`, `torus_refutes_B`) | Lean | UnforcedChecks2026 bridge-check.json, bridge.log, make_bridge.py: compiled on our own computer with Lean 4.34.1, Mathlib d13f23b7, as one file importing only Mathlib; three standard axioms; the control that also requires the authors' equation at t=0 fails. Checked against script-made copies of ABLean2026 Challenge.lean at ad53419d and of MathDBTargets2026's four statement files at a112aa39 (hash-checked), not in MathDB's environment (Lean 4.33.1, Mathlib 0df444a3) and not against the authors' compiled package. An implication; no breakdown is proved. |
+| U07 | §12.3, (30)–(32): discretely self-similar ansatz, profile equation and bounds | Definition; proved change of variables; computed polynomial instance | AB2026 (1.2)–(1.4) p. 2; chain rule; UnforcedChecks2026. J and Q in the article are R and q in the preprint; J is a linear isometry, a rotation possibly composed with a reflection (AB2026 Theorem 1.1, p. 3). |
+| U08 | §12.3: Leray's self-similar form, and no nonzero solution of that form under integrability conditions | proved, classical | NRS1996; Tsai1998; as stated in AB2026 pp. 1 and 5. Leray1934 proposed the form. |
+| U09 | §12.3, (33): core exponents −1/2, 1/2, −1/4; comparison with (12) | computed; claimed scales | UnforcedChecks2026. The gradient norm is AB2026 p. 3 and Lemma 4.2. |
+| U10 | §12.3: under (32) the energy in a fixed ball is bounded and the cube integral over the unit ball grows at most logarithmically; consistency with B10 | proved; computed integral | The first bound of (32) in the original variables; radial integration in UnforcedChecks2026. An upper bound for u*, not a proof of consistency for the full solution. |
+| U11 | §12.3: Type I singularities excluded for axisymmetric flows; lower bound for the period when J is the identity | proved, as recalled in the source | AB2026 p. 5 with its references. Originals not read. |
+| U12 | §12.3: symmetry, shape and period of the computed approximate profile; factors per period | claimed; computed factors | AB2026 p. 4, Appendix C pp. 70–72. exp(−0.18)≈0.84 and exp(−0.36)≈0.70 from the rounded period. |
+| U13 | §12.5, (35): a small residual, a bounded inverse and a bounded quadratic term give an exact solution nearby | proved | Contraction argument given in the text. A model: the preprint also uses a fixed-point theorem for the parameters. |
+| U14 | §12.5: added force terms and constraints, whose coefficients vanish at the end | claimed | AB2026 §§1.3, 7.1–7.4, Proposition 7.10. |
+| U15 | §12.5: the conditions force the constant above 98.3 and the distance below 0.017; gradient norm of order 10^4 | claimed conditions; computed consequences | AB2026 pp. 4 and 70, (7.15), (7.21), (7.25), (7.27), (B.22); UnforcedChecks2026 recomputes the bounds from the printed constants. The norm 10^4 is the authors' numerical value. |
+| U16 | §12.6: 2,257 modules and 601,314 lines in the closure of Solution.lean, no prohibited tokens, every breakdown theorem there conditional | computed lexical audit | UnforcedChecks2026 package-audit.json at revision ad53419d. Not a build and not an axiom check. |
+| U17 | §12.6: package revision, versions, absence of certificate data, not rebuilt after the last patch | Source record | ABLean2026 README; repository head queried on 24 December 2026. |
+| U18 | §13: comparison table | Source comparison | Rows from Manuscript2026, AB2026, Lean2026, ABLean2026, with statuses as in the rows above. |
+| U19 | §13: the claims are compatible; the unforced one would give C and D, the forced one gives nothing about A or B | proved quantifier comparison | P17, L23. |
+
+The figures are explanatory material, not additional numerical evidence. Figure 6
+restates rows L01–L02, M01–M04 and U02–U06.
 Their captions distinguish exact scale powers and toy algebra from schematic
 geometry. No figure from another exposition is reused.

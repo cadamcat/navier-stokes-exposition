@@ -4,6 +4,10 @@
 
 The film (chapter 10) and the article (§9) quote verbatim the statements of the theorems `NavierStokes.Comparator.navier_stokes_breakdown_R3` and `NavierStokes.Comparator.navier_stokes_breakdown_periodic` and the names of fields of the structures in `NavierStokes/ComparatorDefinitions.lean`, from [openai/NavierStokesAndEuler](https://github.com/openai/NavierStokesAndEuler) at commit `f9e8bc5b38b6e212696e8a30e3e91517af887bbd` (OpenAI; Apache License 2.0). The article's evidence package compares definition bodies with the frozen Formal Conjectures source (`article/evidence/refs/formal-conjectures-NavierStokes.lean`, google-deepmind/formal-conjectures, Apache License 2.0) and MathDB's public target records.
 
+The article (§11.1) quotes MathDB's formal statement of alternative C from [mathdb-lean/problems](https://github.com/mathdb-lean/problems) at commit `a112aa3920fb2ca51721c59b0fb85732c340fe72` (Apache License 2.0; the statement comes from Formal Conjectures).
+
+The article and the evidence package name declarations of the Lean package of [tristanbuckmaster/navier-stokes](https://github.com/tristanbuckmaster/navier-stokes) at commit `ad53419de079eb8f95f60313473374624a348546` and cite the paper in the same repository. That repository states no licence. None of its files is copied here: `article/evidence/unforced/make_bridge.py` reads the definitions it needs from the reader's own checkout.
+
 A copy of the Apache License 2.0 is in [LICENSE-APACHE-2.0.txt](LICENSE-APACHE-2.0.txt).
 
 ## Manuscript pages and quotation

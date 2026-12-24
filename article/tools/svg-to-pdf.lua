@@ -3,7 +3,7 @@
 function Link(link)
   if link.target:match('^evidence/README%.md') then
     link.target = link.target:gsub('^evidence/README%.md',
-      'https://github.com/cadamcat/navier-stokes-exposition/blob/6853c10b62a7dd9958c2ad42177d3f6cfaf30ae1/article/evidence/README.md')
+      'https://github.com/cadamcat/navier-stokes-exposition/blob/v1.3.0/article/evidence/README.md')
   end
   if link.target == 'CLAIMS.md' or link.target == 'SOURCES.md' then
     link.target = 'https://github.com/cadamcat/navier-stokes-exposition/blob/main/article/' .. link.target

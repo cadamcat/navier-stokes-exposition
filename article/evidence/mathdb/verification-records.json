@@ -1,0 +1,191 @@
+{
+ "scope": "MathDB's public records of our two Lean proofs and its status text for problem 315852; selected fields, values unchanged",
+ "problem": "https://mathdb.com/p/315852",
+ "records_retrieved_at_utc": "2026-12-24T11:10Z",
+ "omitted": "account, storage and ranking fields, container image names, the text of the posts, and every record of another author",
+ "proofs": [
+  {
+   "alternative": "C",
+   "record": "https://mathdb.com/api/solutions/aaf1b686-751d-45c9-b44a-b92a8fd12d07",
+   "author": "Yao Xu",
+   "source_url": "https://github.com/cadamcat/navier-stokes-breakdown-lean4/tree/09775a129f951324aa6a3745b17b7c54cc989780",
+   "source_commit": "09775a129f951324aa6a3745b17b7c54cc989780",
+   "verification": {
+    "formalization_id": "0bc5fe86-65d4-40ca-9457-ef76ceddba4e",
+    "formalization_sha256": "9f46f3270a232d37c579f406cdd2324e9fe7b9b26e8d1786319dad5b7ccec9ef",
+    "verifier": "lean",
+    "assurance": "verification",
+    "status": "completed",
+    "outcome": "verified",
+    "label": "Lean verified",
+    "created_at": "2026-12-23T10:44:29.115564Z",
+    "started_at": "2026-12-23T10:44:29.137878Z",
+    "completed_at": "2026-12-23T11:01:10.793548Z",
+    "evidence": {
+     "assurance": "frozen_target_kernel_replay_axiom_audit",
+     "library_audit": {
+      "method": "leanchecker --fresh",
+      "module": "MathdbLibraryAudit",
+      "release": "bd0818750048d15ecc6f7c5b74399468044c9716"
+     },
+     "kernel_replay": "MathdbReplay: all runtime modules",
+     "reason": "kernel checked the frozen target; axiom audit passed",
+     "axiom_audit": {
+      "ok": true,
+      "violations": []
+     },
+     "module_cache": {
+      "reused": 0,
+      "kept": 595,
+      "saved": true
+     },
+     "grading_seconds": 981.416,
+     "toolchain": {
+      "lean": "leanprover/lean4:v4.33.1",
+      "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "lake_manifest_sha256": "1dbea1c63b8027726329cd03c2325289790ef0002abe4e610acc629aeada2a77"
+     },
+     "stages": [
+      {
+       "stage": "interface",
+       "status": "running"
+      },
+      {
+       "stage": "interface",
+       "status": "passed"
+      },
+      {
+       "stage": "kernel",
+       "status": "running"
+      },
+      {
+       "stage": "kernel",
+       "status": "passed"
+      },
+      {
+       "stage": "replay",
+       "status": "running"
+      },
+      {
+       "stage": "replay",
+       "status": "passed"
+      },
+      {
+       "stage": "dependencies",
+       "status": "running"
+      },
+      {
+       "stage": "dependencies",
+       "status": "passed"
+      },
+      {
+       "stage": "axioms",
+       "status": "running"
+      },
+      {
+       "stage": "axioms",
+       "status": "passed"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "alternative": "D",
+   "record": "https://mathdb.com/api/solutions/b7eba03f-7624-4746-9b6f-2b718cd1544e",
+   "author": "Yao Xu",
+   "source_url": "https://github.com/cadamcat/navier-stokes-breakdown-lean4/tree/5348e575cd6835815ab7a66ba120235c732b61c1",
+   "source_commit": "5348e575cd6835815ab7a66ba120235c732b61c1",
+   "verification": {
+    "formalization_id": "08cec2e7-3693-4edd-a98c-f416c2c7abaf",
+    "formalization_sha256": "0e6def75b848c4427a82db032db2f743b1c16c66056b8026058a3262b2f74040",
+    "verifier": "lean",
+    "assurance": "verification",
+    "status": "completed",
+    "outcome": "verified",
+    "label": "Lean verified",
+    "created_at": "2026-12-23T11:16:36.742232Z",
+    "started_at": "2026-12-23T11:16:36.767748Z",
+    "completed_at": "2026-12-23T11:22:55.209738Z",
+    "evidence": {
+     "assurance": "frozen_target_kernel_replay_axiom_audit",
+     "library_audit": {
+      "method": "leanchecker --fresh",
+      "module": "MathdbLibraryAudit",
+      "release": "bd0818750048d15ecc6f7c5b74399468044c9716"
+     },
+     "kernel_replay": "MathdbReplay: all runtime modules",
+     "reason": "kernel checked the frozen target; axiom audit passed",
+     "axiom_audit": {
+      "ok": true,
+      "violations": []
+     },
+     "module_cache": {
+      "reused": 588,
+      "kept": 607,
+      "saved": true
+     },
+     "grading_seconds": 356.685,
+     "toolchain": {
+      "lean": "leanprover/lean4:v4.33.1",
+      "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "lake_manifest_sha256": "1dbea1c63b8027726329cd03c2325289790ef0002abe4e610acc629aeada2a77"
+     },
+     "stages": [
+      {
+       "stage": "interface",
+       "status": "running"
+      },
+      {
+       "stage": "interface",
+       "status": "passed"
+      },
+      {
+       "stage": "kernel",
+       "status": "running"
+      },
+      {
+       "stage": "kernel",
+       "status": "passed"
+      },
+      {
+       "stage": "replay",
+       "status": "running"
+      },
+      {
+       "stage": "replay",
+       "status": "passed"
+      },
+      {
+       "stage": "dependencies",
+       "status": "running"
+      },
+      {
+       "stage": "dependencies",
+       "status": "passed"
+      },
+      {
+       "stage": "axioms",
+       "status": "running"
+      },
+      {
+       "stage": "axioms",
+       "status": "passed"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "problem_status": {
+  "checked_at": "2026-12-24T08:46:58.939280Z",
+  "post_status": "claimed_solved",
+  "status": "CLAIMED SOLVED - unverified",
+  "label": "Open · solution reported",
+  "tldr": "Two unconfirmed 2026 claims propose finite-time breakdown, but no expert-verified resolution has been established.",
+  "verification_method": null,
+  "verification_outcome": null,
+  "verified_by": null,
+  "verified_at": null
+ }
+}

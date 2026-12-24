@@ -1,4 +1,4 @@
-# Computations, source audit and Lean rerun, version 1.1.0
+# Computations, source audits and Lean evidence, version 1.2.0
 
 Yao Xu. Companion evidence for *A smooth force and a singular
 fluid*. This directory is part of the article distribution. Keep it beside
@@ -6,9 +6,10 @@ the article and its source ledger when sharing the text. No public archival
 deposit URL or DOI has been assigned.
 
 The [content manifest](MANIFEST.json) identifies every file in this package by
-SHA-256. It fixes the contents of version 1.1.0 without claiming that the package
-has already been publicly hosted. The original mathematical output records
-are included, rather than a summary of their values alone.
+SHA-256. Version 1.2.0 adds the directories [unforced](#the-unforced-claim) and
+[mathdb](#mathdbs-verification-records); the records of version 1.1.0 are unchanged.
+The original mathematical output records are included, rather than a summary of
+their values alone.
 
 ## Exact calculations
 
@@ -102,6 +103,57 @@ The retrieval records give the publisher and archive URLs. PDFs are not
 duplicated in this package. Two wire captures were HTTP-gzipped; compare
 decoded PDFs when identifying editions. This archive query does not establish
 that every intermediate version was captured, or that every edit is harmless.
+
+## The unforced claim
+
+The directory `unforced` concerns the preprint and the Lean package at
+[tristanbuckmaster/navier-stokes](https://github.com/tristanbuckmaster/navier-stokes/tree/ad53419de079eb8f95f60313473374624a348546),
+revision `ad53419de079eb8f95f60313473374624a348546`. It contains no check of a
+certificate, which is not public, and no build of the authors' package.
+
+- **Statement bridge.** [bridge.lean](unforced/bridge.lean) proves that the package's
+  conclusion `BreakdownOnSpace` gives MathDB's statement of C and the negation of
+  its statement of A, and that `BreakdownOnTorus` gives D and the negation of B.
+  [make_bridge.py](unforced/make_bridge.py) puts the authors' and MathDB's
+  definitions, read from checkouts at pinned revisions, in front of it.
+  [bridge.log](unforced/bridge.log) is Lean's output: the three standard axioms for
+  each of the four theorems. In the [control](unforced/bridge-control.log) the
+  authors' momentum equation is also required at time zero; the check then fails at
+  the lemma that compares the time derivatives. [bridge-check.json](unforced/bridge-check.json)
+  records versions, the SHA-256 of the assembled file and what was not run.
+- **Source audit.** [audit_package.py](unforced/audit_package.py) follows the
+  imports of the package's `Solution.lean`, searches the code for proof shortcuts,
+  compares the definitions of the statement file with the library's, and lists the
+  hypothesis of every breakdown theorem. Its output is
+  [package-audit.json](unforced/package-audit.json). This is a reading of the source,
+  not a compilation or an axiom check.
+- **Exact calculations.** [check_selfsimilar.py](unforced/check_selfsimilar.py) and its
+  [output](unforced/selfsimilar.json): scale powers, polynomial instances of the
+  change of variables (30)–(31) and of two scalings, two radial integrals, and the
+  bounds that follow from constants printed on p. 70 of the preprint.
+
+To repeat them, with SymPy 1.14.0 and checkouts of the authors' repository and of
+[mathdb-lean/problems](https://github.com/mathdb-lean/problems) that contain the
+pinned revisions:
+
+```sh
+python3 unforced/check_selfsimilar.py --self-test
+python3 unforced/check_selfsimilar.py
+python3 unforced/audit_package.py --self-test
+python3 unforced/audit_package.py AUTHORS_CHECKOUT
+python3 unforced/make_bridge.py AUTHORS_CHECKOUT MATHDB_CHECKOUT > UnforcedStatements.lean
+lake env lean UnforcedStatements.lean     # in a project with Mathlib
+```
+
+## MathDB's verification records
+
+[verification-records.json](mathdb/verification-records.json) holds selected fields of
+MathDB's public records for our two Lean proofs, retrieved on 24 December 2026,
+11:10 UTC, and MathDB's status of the problem on that day. Values are unchanged.
+Account, storage and ranking fields, container image names and the texts of the
+posts are left out. The full records are at the addresses given in the file. The
+proofs themselves are in
+[navier-stokes-breakdown-lean4](https://github.com/cadamcat/navier-stokes-breakdown-lean4/tree/v1.0.1).
 
 ## Metadata transformations
 

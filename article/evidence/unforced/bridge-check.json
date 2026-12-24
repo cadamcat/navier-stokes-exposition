@@ -1,0 +1,11 @@
+{
+ "scope": "Lean check of UnforcedStatements.lean as assembled by make_bridge.py; no breakdown is proved in it",
+ "checked_at_utc": "2026-12-24",
+ "lean": "4.34.1",
+ "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+ "assembled_file_sha256": "fb17c4e71dc2d0439e8b47706b5a302035c9c83a2f6d945bcb148348fba735b8",
+ "exit_status": 0,
+ "log": "bridge.log",
+ "control": {"change": "authors' momentum equation required at t = 0 as well (make_bridge.py --control)", "exit_status": 1, "log": "bridge-control.log"},
+ "not_run": "Lean 4.33.1 with Mathlib 0df444a3, the pins shared by the authors' package and MathDB; the authors' package itself was not compiled"
+}

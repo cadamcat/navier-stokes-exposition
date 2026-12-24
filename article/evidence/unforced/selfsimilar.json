@@ -1,0 +1,137 @@
+{
+ "scope": "scaling algebra, one polynomial instance, two integrals, consequences of printed constants",
+ "sympy": "1.14.0",
+ "checks": [
+  {
+   "name": "speed_exponent",
+   "result": "exact",
+   "value": "-1/2"
+  },
+  {
+   "name": "core_energy_exponent",
+   "result": "exact",
+   "value": "1/2"
+  },
+  {
+   "name": "gradient_L2_norm_exponent",
+   "result": "exact",
+   "value": "-1/4"
+  },
+  {
+   "name": "dissipation_exponent",
+   "result": "exact",
+   "value": "-1/2"
+  },
+  {
+   "name": "core_L3_norm_exponent",
+   "result": "exact",
+   "value": "0"
+  },
+  {
+   "name": "core_L5_space_integral_exponent",
+   "result": "exact",
+   "value": "-1"
+  },
+  {
+   "name": "profile_equation_component_1",
+   "result": "exact",
+   "value": "0"
+  },
+  {
+   "name": "profile_equation_component_2",
+   "result": "exact",
+   "value": "0"
+  },
+  {
+   "name": "profile_equation_component_3",
+   "result": "exact",
+   "value": "0"
+  },
+  {
+   "name": "viscosity_scaling_component_1",
+   "result": "exact",
+   "value": "0"
+  },
+  {
+   "name": "dilation_component_1",
+   "result": "exact",
+   "value": "0"
+  },
+  {
+   "name": "viscosity_scaling_component_2",
+   "result": "exact",
+   "value": "0"
+  },
+  {
+   "name": "dilation_component_2",
+   "result": "exact",
+   "value": "0"
+  },
+  {
+   "name": "viscosity_scaling_component_3",
+   "result": "exact",
+   "value": "0"
+  },
+  {
+   "name": "dilation_component_3",
+   "result": "exact",
+   "value": "0"
+  },
+  {
+   "name": "gradient_norm_power_of_mu",
+   "result": "exact",
+   "value": "1/4"
+  },
+  {
+   "name": "energy_integrand_at_most_one",
+   "result": "exact inequality",
+   "value": "1 - r^2/(r+a)^2 = a(2r+a)/(r+a)^2 >= 0, so the integral over 0<r<1 is at most 1"
+  },
+  {
+   "name": "cube_integral_antiderivative",
+   "result": "exact",
+   "value": "0"
+  },
+  {
+   "name": "cube_integral_grows_like_log",
+   "result": "exact",
+   "value": "1"
+  },
+  {
+   "name": "c0_lower_bound",
+   "result": "exact inequality",
+   "value": "c0 >= 81.649814 > 81.64"
+  },
+  {
+   "name": "c2_lower_bound",
+   "result": "exact inequality",
+   "value": "c2 >= 129.09944 > 129"
+  },
+  {
+   "name": "cL_lower_bound",
+   "result": "exact inequality",
+   "value": "cL >= 98.316481 > 98.3"
+  },
+  {
+   "name": "M_upper_bound",
+   "result": "exact inequality",
+   "value": "M < 0.0169423 < 0.01695"
+  },
+  {
+   "name": "epsilon_upper_bound",
+   "result": "exact inequality",
+   "value": "epsilon < 0.00748152 < 0.0075"
+  },
+  {
+   "name": "one_period",
+   "result": "decimal, from the printed rounded period 0.36",
+   "value": "time left x 0.698, lengths x 0.835, free linear flow in the gradient norm x 0.914"
+  }
+ ],
+ "not_checked": [
+  "existence of a profile",
+  "existence or conditions of a certificate",
+  "stability argument",
+  "any numerical computation of the authors"
+ ]
+}

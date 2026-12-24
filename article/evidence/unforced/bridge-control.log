@@ -1,0 +1,12 @@
+Control.lean:321:46: error: Application type mismatch: The argument
+  ht
+has type
+  t ≥ 0
+but is expected to have type
+  0 < t
+in the application
+  Ici_mem_nhds ht
+'UnforcedBridge.space_gives_C' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'UnforcedBridge.space_refutes_A' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'UnforcedBridge.torus_gives_D' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'UnforcedBridge.torus_refutes_B' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
